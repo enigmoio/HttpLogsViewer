@@ -47,8 +47,9 @@ La ruta indicada en `.env` es la única ruta consultada. No hay detección autom
 LogViewer/
 ├── .github/                  # Arquitectura, funcionalidad, changelog y planes
 ├── data/
-│   ├── samples/              # Logs de prueba seguros
-│   └── geoip/                # Ubicación local recomendada para el .mmdb
+│   ├── geoip/                # Ubicación local recomendada para el .mmdb
+│   ├── samples/              # Logs dummy y seguros, incluidos en Git
+│   └── logs/                 # Logs locales reales, excluidos de Git
 ├── src-tauri/                # Backend Rust/Tauri
 │   └── src/
 │       ├── commands.rs       # Comandos IPC expuestos a Tauri
@@ -66,6 +67,11 @@ LogViewer/
     ├── components/           # Componentes Vue y templates HTML
     └── libs/                 # Vue ESM y Tailwind autónomos
 ```
+
+`data/samples/access_log` y `data/samples/error_log` son ejemplos sintéticos y seguros
+incluidos en Git, con 320 registros cada uno.
+`data/logs/` está reservado para archivos locales y queda excluido porque puede
+contener tráfico real o datos sensibles.
 
 ## Desarrollo
 

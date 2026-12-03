@@ -67,7 +67,8 @@
 - Mantener la altura de fila de la tabla fija (`24px`) y sincronizar el cálculo del espaciador vertical con el scroll virtual.
 
 ### ⚠️ Datos, GeoIP y carga actual
-- El archivo de prueba reside en `data/samples/access_log`. No existe actualmente una opción de carga de ejemplo visible en la aplicación.
+- `data/samples/access_log` y `data/samples/error_log` son ejemplos sintéticos versionados. No existe actualmente una opción de carga de ejemplo visible en la aplicación.
+- `data/logs/` está excluido de Git y se reserva para logs locales reales; puede contener datos sensibles y no debe publicarse.
 - El selector usa `FileReader`; conserva las líneas no vacías en `logModel.rawLines` y envía solo el rango visible a `parse_log_content_batch`.
 - `open_and_index_file` y `get_log_lines` ya implementan lectura por offsets, pero todavía no son el flujo conectado al selector.
 - La ruta GeoIP se obtiene exclusivamente de `GEOIP_DB_PATH`. No añadir detección automática de nombres o carpetas sin una decisión explícita.

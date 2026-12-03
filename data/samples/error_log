@@ -1,0 +1,320 @@
+[Thu Dec 03 09:15:00.000000 2026] [core:info] [pid 3000:tid 7000] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//
+[Thu Dec 03 09:15:01.007919 2026] [php:warn] [pid 3001:tid 7001] [client 198.51.100.12:50000] Synthetic warning for request /health
+[Thu Dec 03 09:15:02.015838 2026] [php:notice] [pid 3002:tid 7002] [client 203.0.113.8:50000] Connection to backend failed for request /assets/app.css
+[Thu Dec 03 09:15:03.023757 2026] [proxy:error] [pid 3003:tid 7003] [client 2001:db8::10:50000] Client denied by server configuration: /assets/app.js
+[Thu Dec 03 09:15:04.031676 2026] [authz_core:error] [pid 3004:tid 7004] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:15:05.039595 2026] [auth_basic:error] [pid 3005:tid 7005] [client 192.0.2.10:50000] Request body exceeds configured limit for /api/items/42
+[Thu Dec 03 09:15:06.047514 2026] [cache:debug] [pid 3006:tid 7006] [client 198.51.100.12:50000] Upstream timed out while reading response for /catalog
+[Thu Dec 03 09:15:07.055433 2026] [rewrite:trace1] [pid 3007:tid 7007] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /search?q=sample
+[Thu Dec 03 09:15:08.063352 2026] [limit:warn] [pid 3008:tid 7008] [client 2001:db8::10:50000] Cache miss for /account
+[Thu Dec 03 09:15:09.071271 2026] [mpm_event:info] [pid 3009:tid 7009] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:15:10.079190 2026] [core:info] [pid 3010:tid 7010] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//private
+[Thu Dec 03 09:15:11.087109 2026] [php:warn] [pid 3011:tid 7011] [client 198.51.100.12:50000] Synthetic warning for request /service-unavailable
+[Thu Dec 03 09:15:12.095028 2026] [php:notice] [pid 3012:tid 7012] [client 203.0.113.8:50000] Connection to backend failed for request /download/sample.zip
+[Thu Dec 03 09:15:13.102947 2026] [proxy:error] [pid 3013:tid 7013] [client 2001:db8::10:50000] Client denied by server configuration: /metrics
+[Thu Dec 03 09:15:14.110866 2026] [authz_core:error] [pid 3014:tid 7014] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:15:15.118785 2026] [auth_basic:error] [pid 3015:tid 7015] [client 192.0.2.10:50000] Request body exceeds configured limit for /
+[Thu Dec 03 09:15:16.126704 2026] [cache:debug] [pid 3016:tid 7016] [client 198.51.100.12:50000] Upstream timed out while reading response for /health
+[Thu Dec 03 09:15:17.134623 2026] [rewrite:trace1] [pid 3017:tid 7017] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /assets/app.css
+[Thu Dec 03 09:15:18.142542 2026] [limit:warn] [pid 3018:tid 7018] [client 2001:db8::10:50000] Cache miss for /assets/app.js
+[Thu Dec 03 09:15:19.150461 2026] [mpm_event:info] [pid 3019:tid 7019] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:15:20.158380 2026] [core:info] [pid 3020:tid 7020] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//api/items/42
+[Thu Dec 03 09:15:21.166299 2026] [php:warn] [pid 3021:tid 7021] [client 198.51.100.12:50000] Synthetic warning for request /catalog
+[Thu Dec 03 09:15:22.174218 2026] [php:notice] [pid 3022:tid 7022] [client 203.0.113.8:50000] Connection to backend failed for request /search?q=sample
+[Thu Dec 03 09:15:23.182137 2026] [proxy:error] [pid 3023:tid 7023] [client 2001:db8::10:50000] Client denied by server configuration: /account
+[Thu Dec 03 09:15:24.190056 2026] [authz_core:error] [pid 3024:tid 7024] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:15:25.197975 2026] [auth_basic:error] [pid 3025:tid 7025] [client 192.0.2.10:50000] Request body exceeds configured limit for /private
+[Thu Dec 03 09:15:26.205894 2026] [cache:debug] [pid 3026:tid 7026] [client 198.51.100.12:50000] Upstream timed out while reading response for /service-unavailable
+[Thu Dec 03 09:15:27.213813 2026] [rewrite:trace1] [pid 3027:tid 7027] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /download/sample.zip
+[Thu Dec 03 09:15:28.221732 2026] [limit:warn] [pid 3028:tid 7028] [client 2001:db8::10:50000] Cache miss for /metrics
+[Thu Dec 03 09:15:29.229651 2026] [mpm_event:info] [pid 3029:tid 7029] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:15:30.237570 2026] [core:info] [pid 3030:tid 7030] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//
+[Thu Dec 03 09:15:31.245489 2026] [php:warn] [pid 3031:tid 7031] [client 198.51.100.12:50000] Synthetic warning for request /health
+[Thu Dec 03 09:15:32.253408 2026] [php:notice] [pid 3032:tid 7032] [client 203.0.113.8:50000] Connection to backend failed for request /assets/app.css
+[Thu Dec 03 09:15:33.261327 2026] [proxy:error] [pid 3033:tid 7033] [client 2001:db8::10:50000] Client denied by server configuration: /assets/app.js
+[Thu Dec 03 09:15:34.269246 2026] [authz_core:error] [pid 3034:tid 7034] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:15:35.277165 2026] [auth_basic:error] [pid 3035:tid 7035] [client 192.0.2.10:50000] Request body exceeds configured limit for /api/items/42
+[Thu Dec 03 09:15:36.285084 2026] [cache:debug] [pid 3036:tid 7036] [client 198.51.100.12:50000] Upstream timed out while reading response for /catalog
+[Thu Dec 03 09:15:37.293003 2026] [rewrite:trace1] [pid 3037:tid 7037] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /search?q=sample
+[Thu Dec 03 09:15:38.300922 2026] [limit:warn] [pid 3038:tid 7038] [client 2001:db8::10:50000] Cache miss for /account
+[Thu Dec 03 09:15:39.308841 2026] [mpm_event:info] [pid 3039:tid 7039] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:15:40.316760 2026] [core:info] [pid 3000:tid 7040] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//private
+[Thu Dec 03 09:15:41.324679 2026] [php:warn] [pid 3001:tid 7041] [client 198.51.100.12:50000] Synthetic warning for request /service-unavailable
+[Thu Dec 03 09:15:42.332598 2026] [php:notice] [pid 3002:tid 7042] [client 203.0.113.8:50000] Connection to backend failed for request /download/sample.zip
+[Thu Dec 03 09:15:43.340517 2026] [proxy:error] [pid 3003:tid 7043] [client 2001:db8::10:50000] Client denied by server configuration: /metrics
+[Thu Dec 03 09:15:44.348436 2026] [authz_core:error] [pid 3004:tid 7044] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:15:45.356355 2026] [auth_basic:error] [pid 3005:tid 7045] [client 192.0.2.10:50000] Request body exceeds configured limit for /
+[Thu Dec 03 09:15:46.364274 2026] [cache:debug] [pid 3006:tid 7046] [client 198.51.100.12:50000] Upstream timed out while reading response for /health
+[Thu Dec 03 09:15:47.372193 2026] [rewrite:trace1] [pid 3007:tid 7047] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /assets/app.css
+[Thu Dec 03 09:15:48.380112 2026] [limit:warn] [pid 3008:tid 7048] [client 2001:db8::10:50000] Cache miss for /assets/app.js
+[Thu Dec 03 09:15:49.388031 2026] [mpm_event:info] [pid 3009:tid 7049] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:15:50.395950 2026] [core:info] [pid 3010:tid 7050] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//api/items/42
+[Thu Dec 03 09:15:51.403869 2026] [php:warn] [pid 3011:tid 7051] [client 198.51.100.12:50000] Synthetic warning for request /catalog
+[Thu Dec 03 09:15:52.411788 2026] [php:notice] [pid 3012:tid 7052] [client 203.0.113.8:50000] Connection to backend failed for request /search?q=sample
+[Thu Dec 03 09:15:53.419707 2026] [proxy:error] [pid 3013:tid 7053] [client 2001:db8::10:50000] Client denied by server configuration: /account
+[Thu Dec 03 09:15:54.427626 2026] [authz_core:error] [pid 3014:tid 7054] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:15:55.435545 2026] [auth_basic:error] [pid 3015:tid 7055] [client 192.0.2.10:50000] Request body exceeds configured limit for /private
+[Thu Dec 03 09:15:56.443464 2026] [cache:debug] [pid 3016:tid 7056] [client 198.51.100.12:50000] Upstream timed out while reading response for /service-unavailable
+[Thu Dec 03 09:15:57.451383 2026] [rewrite:trace1] [pid 3017:tid 7057] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /download/sample.zip
+[Thu Dec 03 09:15:58.459302 2026] [limit:warn] [pid 3018:tid 7058] [client 2001:db8::10:50000] Cache miss for /metrics
+[Thu Dec 03 09:15:59.467221 2026] [mpm_event:info] [pid 3019:tid 7059] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:16:00.475140 2026] [core:info] [pid 3020:tid 7060] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//
+[Thu Dec 03 09:16:01.483059 2026] [php:warn] [pid 3021:tid 7061] [client 198.51.100.12:50000] Synthetic warning for request /health
+[Thu Dec 03 09:16:02.490978 2026] [php:notice] [pid 3022:tid 7062] [client 203.0.113.8:50000] Connection to backend failed for request /assets/app.css
+[Thu Dec 03 09:16:03.498897 2026] [proxy:error] [pid 3023:tid 7063] [client 2001:db8::10:50000] Client denied by server configuration: /assets/app.js
+[Thu Dec 03 09:16:04.506816 2026] [authz_core:error] [pid 3024:tid 7064] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:16:05.514735 2026] [auth_basic:error] [pid 3025:tid 7065] [client 192.0.2.10:50000] Request body exceeds configured limit for /api/items/42
+[Thu Dec 03 09:16:06.522654 2026] [cache:debug] [pid 3026:tid 7066] [client 198.51.100.12:50000] Upstream timed out while reading response for /catalog
+[Thu Dec 03 09:16:07.530573 2026] [rewrite:trace1] [pid 3027:tid 7067] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /search?q=sample
+[Thu Dec 03 09:16:08.538492 2026] [limit:warn] [pid 3028:tid 7068] [client 2001:db8::10:50000] Cache miss for /account
+[Thu Dec 03 09:16:09.546411 2026] [mpm_event:info] [pid 3029:tid 7069] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:16:10.554330 2026] [core:info] [pid 3030:tid 7070] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//private
+[Thu Dec 03 09:16:11.562249 2026] [php:warn] [pid 3031:tid 7071] [client 198.51.100.12:50000] Synthetic warning for request /service-unavailable
+[Thu Dec 03 09:16:12.570168 2026] [php:notice] [pid 3032:tid 7072] [client 203.0.113.8:50000] Connection to backend failed for request /download/sample.zip
+[Thu Dec 03 09:16:13.578087 2026] [proxy:error] [pid 3033:tid 7073] [client 2001:db8::10:50000] Client denied by server configuration: /metrics
+[Thu Dec 03 09:16:14.586006 2026] [authz_core:error] [pid 3034:tid 7074] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:16:15.593925 2026] [auth_basic:error] [pid 3035:tid 7075] [client 192.0.2.10:50000] Request body exceeds configured limit for /
+[Thu Dec 03 09:16:16.601844 2026] [cache:debug] [pid 3036:tid 7076] [client 198.51.100.12:50000] Upstream timed out while reading response for /health
+[Thu Dec 03 09:16:17.609763 2026] [rewrite:trace1] [pid 3037:tid 7077] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /assets/app.css
+[Thu Dec 03 09:16:18.617682 2026] [limit:warn] [pid 3038:tid 7078] [client 2001:db8::10:50000] Cache miss for /assets/app.js
+[Thu Dec 03 09:16:19.625601 2026] [mpm_event:info] [pid 3039:tid 7079] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:16:20.633520 2026] [core:info] [pid 3000:tid 7000] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//api/items/42
+[Thu Dec 03 09:16:21.641439 2026] [php:warn] [pid 3001:tid 7001] [client 198.51.100.12:50000] Synthetic warning for request /catalog
+[Thu Dec 03 09:16:22.649358 2026] [php:notice] [pid 3002:tid 7002] [client 203.0.113.8:50000] Connection to backend failed for request /search?q=sample
+[Thu Dec 03 09:16:23.657277 2026] [proxy:error] [pid 3003:tid 7003] [client 2001:db8::10:50000] Client denied by server configuration: /account
+[Thu Dec 03 09:16:24.665196 2026] [authz_core:error] [pid 3004:tid 7004] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:16:25.673115 2026] [auth_basic:error] [pid 3005:tid 7005] [client 192.0.2.10:50000] Request body exceeds configured limit for /private
+[Thu Dec 03 09:16:26.681034 2026] [cache:debug] [pid 3006:tid 7006] [client 198.51.100.12:50000] Upstream timed out while reading response for /service-unavailable
+[Thu Dec 03 09:16:27.688953 2026] [rewrite:trace1] [pid 3007:tid 7007] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /download/sample.zip
+[Thu Dec 03 09:16:28.696872 2026] [limit:warn] [pid 3008:tid 7008] [client 2001:db8::10:50000] Cache miss for /metrics
+[Thu Dec 03 09:16:29.704791 2026] [mpm_event:info] [pid 3009:tid 7009] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:16:30.712710 2026] [core:info] [pid 3010:tid 7010] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//
+[Thu Dec 03 09:16:31.720629 2026] [php:warn] [pid 3011:tid 7011] [client 198.51.100.12:50000] Synthetic warning for request /health
+[Thu Dec 03 09:16:32.728548 2026] [php:notice] [pid 3012:tid 7012] [client 203.0.113.8:50000] Connection to backend failed for request /assets/app.css
+[Thu Dec 03 09:16:33.736467 2026] [proxy:error] [pid 3013:tid 7013] [client 2001:db8::10:50000] Client denied by server configuration: /assets/app.js
+[Thu Dec 03 09:16:34.744386 2026] [authz_core:error] [pid 3014:tid 7014] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:16:35.752305 2026] [auth_basic:error] [pid 3015:tid 7015] [client 192.0.2.10:50000] Request body exceeds configured limit for /api/items/42
+[Thu Dec 03 09:16:36.760224 2026] [cache:debug] [pid 3016:tid 7016] [client 198.51.100.12:50000] Upstream timed out while reading response for /catalog
+[Thu Dec 03 09:16:37.768143 2026] [rewrite:trace1] [pid 3017:tid 7017] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /search?q=sample
+[Thu Dec 03 09:16:38.776062 2026] [limit:warn] [pid 3018:tid 7018] [client 2001:db8::10:50000] Cache miss for /account
+[Thu Dec 03 09:16:39.783981 2026] [mpm_event:info] [pid 3019:tid 7019] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:16:40.791900 2026] [core:info] [pid 3020:tid 7020] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//private
+[Thu Dec 03 09:16:41.799819 2026] [php:warn] [pid 3021:tid 7021] [client 198.51.100.12:50000] Synthetic warning for request /service-unavailable
+[Thu Dec 03 09:16:42.807738 2026] [php:notice] [pid 3022:tid 7022] [client 203.0.113.8:50000] Connection to backend failed for request /download/sample.zip
+[Thu Dec 03 09:16:43.815657 2026] [proxy:error] [pid 3023:tid 7023] [client 2001:db8::10:50000] Client denied by server configuration: /metrics
+[Thu Dec 03 09:16:44.823576 2026] [authz_core:error] [pid 3024:tid 7024] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:16:45.831495 2026] [auth_basic:error] [pid 3025:tid 7025] [client 192.0.2.10:50000] Request body exceeds configured limit for /
+[Thu Dec 03 09:16:46.839414 2026] [cache:debug] [pid 3026:tid 7026] [client 198.51.100.12:50000] Upstream timed out while reading response for /health
+[Thu Dec 03 09:16:47.847333 2026] [rewrite:trace1] [pid 3027:tid 7027] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /assets/app.css
+[Thu Dec 03 09:16:48.855252 2026] [limit:warn] [pid 3028:tid 7028] [client 2001:db8::10:50000] Cache miss for /assets/app.js
+[Thu Dec 03 09:16:49.863171 2026] [mpm_event:info] [pid 3029:tid 7029] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:16:50.871090 2026] [core:info] [pid 3030:tid 7030] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//api/items/42
+[Thu Dec 03 09:16:51.879009 2026] [php:warn] [pid 3031:tid 7031] [client 198.51.100.12:50000] Synthetic warning for request /catalog
+[Thu Dec 03 09:16:52.886928 2026] [php:notice] [pid 3032:tid 7032] [client 203.0.113.8:50000] Connection to backend failed for request /search?q=sample
+[Thu Dec 03 09:16:53.894847 2026] [proxy:error] [pid 3033:tid 7033] [client 2001:db8::10:50000] Client denied by server configuration: /account
+[Thu Dec 03 09:16:54.902766 2026] [authz_core:error] [pid 3034:tid 7034] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:16:55.910685 2026] [auth_basic:error] [pid 3035:tid 7035] [client 192.0.2.10:50000] Request body exceeds configured limit for /private
+[Thu Dec 03 09:16:56.918604 2026] [cache:debug] [pid 3036:tid 7036] [client 198.51.100.12:50000] Upstream timed out while reading response for /service-unavailable
+[Thu Dec 03 09:16:57.926523 2026] [rewrite:trace1] [pid 3037:tid 7037] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /download/sample.zip
+[Thu Dec 03 09:16:58.934442 2026] [limit:warn] [pid 3038:tid 7038] [client 2001:db8::10:50000] Cache miss for /metrics
+[Thu Dec 03 09:16:59.942361 2026] [mpm_event:info] [pid 3039:tid 7039] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:17:00.950280 2026] [core:info] [pid 3000:tid 7040] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//
+[Thu Dec 03 09:17:01.958199 2026] [php:warn] [pid 3001:tid 7041] [client 198.51.100.12:50000] Synthetic warning for request /health
+[Thu Dec 03 09:17:02.966118 2026] [php:notice] [pid 3002:tid 7042] [client 203.0.113.8:50000] Connection to backend failed for request /assets/app.css
+[Thu Dec 03 09:17:03.974037 2026] [proxy:error] [pid 3003:tid 7043] [client 2001:db8::10:50000] Client denied by server configuration: /assets/app.js
+[Thu Dec 03 09:17:04.981956 2026] [authz_core:error] [pid 3004:tid 7044] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:17:05.989875 2026] [auth_basic:error] [pid 3005:tid 7045] [client 192.0.2.10:50000] Request body exceeds configured limit for /api/items/42
+[Thu Dec 03 09:17:06.997794 2026] [cache:debug] [pid 3006:tid 7046] [client 198.51.100.12:50000] Upstream timed out while reading response for /catalog
+[Thu Dec 03 09:17:07.005713 2026] [rewrite:trace1] [pid 3007:tid 7047] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /search?q=sample
+[Thu Dec 03 09:17:08.013632 2026] [limit:warn] [pid 3008:tid 7048] [client 2001:db8::10:50000] Cache miss for /account
+[Thu Dec 03 09:17:09.021551 2026] [mpm_event:info] [pid 3009:tid 7049] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:17:10.029470 2026] [core:info] [pid 3010:tid 7050] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//private
+[Thu Dec 03 09:17:11.037389 2026] [php:warn] [pid 3011:tid 7051] [client 198.51.100.12:50000] Synthetic warning for request /service-unavailable
+[Thu Dec 03 09:17:12.045308 2026] [php:notice] [pid 3012:tid 7052] [client 203.0.113.8:50000] Connection to backend failed for request /download/sample.zip
+[Thu Dec 03 09:17:13.053227 2026] [proxy:error] [pid 3013:tid 7053] [client 2001:db8::10:50000] Client denied by server configuration: /metrics
+[Thu Dec 03 09:17:14.061146 2026] [authz_core:error] [pid 3014:tid 7054] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:17:15.069065 2026] [auth_basic:error] [pid 3015:tid 7055] [client 192.0.2.10:50000] Request body exceeds configured limit for /
+[Thu Dec 03 09:17:16.076984 2026] [cache:debug] [pid 3016:tid 7056] [client 198.51.100.12:50000] Upstream timed out while reading response for /health
+[Thu Dec 03 09:17:17.084903 2026] [rewrite:trace1] [pid 3017:tid 7057] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /assets/app.css
+[Thu Dec 03 09:17:18.092822 2026] [limit:warn] [pid 3018:tid 7058] [client 2001:db8::10:50000] Cache miss for /assets/app.js
+[Thu Dec 03 09:17:19.100741 2026] [mpm_event:info] [pid 3019:tid 7059] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:17:20.108660 2026] [core:info] [pid 3020:tid 7060] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//api/items/42
+[Thu Dec 03 09:17:21.116579 2026] [php:warn] [pid 3021:tid 7061] [client 198.51.100.12:50000] Synthetic warning for request /catalog
+[Thu Dec 03 09:17:22.124498 2026] [php:notice] [pid 3022:tid 7062] [client 203.0.113.8:50000] Connection to backend failed for request /search?q=sample
+[Thu Dec 03 09:17:23.132417 2026] [proxy:error] [pid 3023:tid 7063] [client 2001:db8::10:50000] Client denied by server configuration: /account
+[Thu Dec 03 09:17:24.140336 2026] [authz_core:error] [pid 3024:tid 7064] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:17:25.148255 2026] [auth_basic:error] [pid 3025:tid 7065] [client 192.0.2.10:50000] Request body exceeds configured limit for /private
+[Thu Dec 03 09:17:26.156174 2026] [cache:debug] [pid 3026:tid 7066] [client 198.51.100.12:50000] Upstream timed out while reading response for /service-unavailable
+[Thu Dec 03 09:17:27.164093 2026] [rewrite:trace1] [pid 3027:tid 7067] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /download/sample.zip
+[Thu Dec 03 09:17:28.172012 2026] [limit:warn] [pid 3028:tid 7068] [client 2001:db8::10:50000] Cache miss for /metrics
+[Thu Dec 03 09:17:29.179931 2026] [mpm_event:info] [pid 3029:tid 7069] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:17:30.187850 2026] [core:info] [pid 3030:tid 7070] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//
+[Thu Dec 03 09:17:31.195769 2026] [php:warn] [pid 3031:tid 7071] [client 198.51.100.12:50000] Synthetic warning for request /health
+[Thu Dec 03 09:17:32.203688 2026] [php:notice] [pid 3032:tid 7072] [client 203.0.113.8:50000] Connection to backend failed for request /assets/app.css
+[Thu Dec 03 09:17:33.211607 2026] [proxy:error] [pid 3033:tid 7073] [client 2001:db8::10:50000] Client denied by server configuration: /assets/app.js
+[Thu Dec 03 09:17:34.219526 2026] [authz_core:error] [pid 3034:tid 7074] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:17:35.227445 2026] [auth_basic:error] [pid 3035:tid 7075] [client 192.0.2.10:50000] Request body exceeds configured limit for /api/items/42
+[Thu Dec 03 09:17:36.235364 2026] [cache:debug] [pid 3036:tid 7076] [client 198.51.100.12:50000] Upstream timed out while reading response for /catalog
+[Thu Dec 03 09:17:37.243283 2026] [rewrite:trace1] [pid 3037:tid 7077] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /search?q=sample
+[Thu Dec 03 09:17:38.251202 2026] [limit:warn] [pid 3038:tid 7078] [client 2001:db8::10:50000] Cache miss for /account
+[Thu Dec 03 09:17:39.259121 2026] [mpm_event:info] [pid 3039:tid 7079] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:17:40.267040 2026] [core:info] [pid 3000:tid 7000] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//private
+[Thu Dec 03 09:17:41.274959 2026] [php:warn] [pid 3001:tid 7001] [client 198.51.100.12:50000] Synthetic warning for request /service-unavailable
+[Thu Dec 03 09:17:42.282878 2026] [php:notice] [pid 3002:tid 7002] [client 203.0.113.8:50000] Connection to backend failed for request /download/sample.zip
+[Thu Dec 03 09:17:43.290797 2026] [proxy:error] [pid 3003:tid 7003] [client 2001:db8::10:50000] Client denied by server configuration: /metrics
+[Thu Dec 03 09:17:44.298716 2026] [authz_core:error] [pid 3004:tid 7004] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:17:45.306635 2026] [auth_basic:error] [pid 3005:tid 7005] [client 192.0.2.10:50000] Request body exceeds configured limit for /
+[Thu Dec 03 09:17:46.314554 2026] [cache:debug] [pid 3006:tid 7006] [client 198.51.100.12:50000] Upstream timed out while reading response for /health
+[Thu Dec 03 09:17:47.322473 2026] [rewrite:trace1] [pid 3007:tid 7007] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /assets/app.css
+[Thu Dec 03 09:17:48.330392 2026] [limit:warn] [pid 3008:tid 7008] [client 2001:db8::10:50000] Cache miss for /assets/app.js
+[Thu Dec 03 09:17:49.338311 2026] [mpm_event:info] [pid 3009:tid 7009] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:17:50.346230 2026] [core:info] [pid 3010:tid 7010] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//api/items/42
+[Thu Dec 03 09:17:51.354149 2026] [php:warn] [pid 3011:tid 7011] [client 198.51.100.12:50000] Synthetic warning for request /catalog
+[Thu Dec 03 09:17:52.362068 2026] [php:notice] [pid 3012:tid 7012] [client 203.0.113.8:50000] Connection to backend failed for request /search?q=sample
+[Thu Dec 03 09:17:53.369987 2026] [proxy:error] [pid 3013:tid 7013] [client 2001:db8::10:50000] Client denied by server configuration: /account
+[Thu Dec 03 09:17:54.377906 2026] [authz_core:error] [pid 3014:tid 7014] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:17:55.385825 2026] [auth_basic:error] [pid 3015:tid 7015] [client 192.0.2.10:50000] Request body exceeds configured limit for /private
+[Thu Dec 03 09:17:56.393744 2026] [cache:debug] [pid 3016:tid 7016] [client 198.51.100.12:50000] Upstream timed out while reading response for /service-unavailable
+[Thu Dec 03 09:17:57.401663 2026] [rewrite:trace1] [pid 3017:tid 7017] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /download/sample.zip
+[Thu Dec 03 09:17:58.409582 2026] [limit:warn] [pid 3018:tid 7018] [client 2001:db8::10:50000] Cache miss for /metrics
+[Thu Dec 03 09:17:59.417501 2026] [mpm_event:info] [pid 3019:tid 7019] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:18:00.425420 2026] [core:info] [pid 3020:tid 7020] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//
+[Thu Dec 03 09:18:01.433339 2026] [php:warn] [pid 3021:tid 7021] [client 198.51.100.12:50000] Synthetic warning for request /health
+[Thu Dec 03 09:18:02.441258 2026] [php:notice] [pid 3022:tid 7022] [client 203.0.113.8:50000] Connection to backend failed for request /assets/app.css
+[Thu Dec 03 09:18:03.449177 2026] [proxy:error] [pid 3023:tid 7023] [client 2001:db8::10:50000] Client denied by server configuration: /assets/app.js
+[Thu Dec 03 09:18:04.457096 2026] [authz_core:error] [pid 3024:tid 7024] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:18:05.465015 2026] [auth_basic:error] [pid 3025:tid 7025] [client 192.0.2.10:50000] Request body exceeds configured limit for /api/items/42
+[Thu Dec 03 09:18:06.472934 2026] [cache:debug] [pid 3026:tid 7026] [client 198.51.100.12:50000] Upstream timed out while reading response for /catalog
+[Thu Dec 03 09:18:07.480853 2026] [rewrite:trace1] [pid 3027:tid 7027] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /search?q=sample
+[Thu Dec 03 09:18:08.488772 2026] [limit:warn] [pid 3028:tid 7028] [client 2001:db8::10:50000] Cache miss for /account
+[Thu Dec 03 09:18:09.496691 2026] [mpm_event:info] [pid 3029:tid 7029] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:18:10.504610 2026] [core:info] [pid 3030:tid 7030] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//private
+[Thu Dec 03 09:18:11.512529 2026] [php:warn] [pid 3031:tid 7031] [client 198.51.100.12:50000] Synthetic warning for request /service-unavailable
+[Thu Dec 03 09:18:12.520448 2026] [php:notice] [pid 3032:tid 7032] [client 203.0.113.8:50000] Connection to backend failed for request /download/sample.zip
+[Thu Dec 03 09:18:13.528367 2026] [proxy:error] [pid 3033:tid 7033] [client 2001:db8::10:50000] Client denied by server configuration: /metrics
+[Thu Dec 03 09:18:14.536286 2026] [authz_core:error] [pid 3034:tid 7034] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:18:15.544205 2026] [auth_basic:error] [pid 3035:tid 7035] [client 192.0.2.10:50000] Request body exceeds configured limit for /
+[Thu Dec 03 09:18:16.552124 2026] [cache:debug] [pid 3036:tid 7036] [client 198.51.100.12:50000] Upstream timed out while reading response for /health
+[Thu Dec 03 09:18:17.560043 2026] [rewrite:trace1] [pid 3037:tid 7037] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /assets/app.css
+[Thu Dec 03 09:18:18.567962 2026] [limit:warn] [pid 3038:tid 7038] [client 2001:db8::10:50000] Cache miss for /assets/app.js
+[Thu Dec 03 09:18:19.575881 2026] [mpm_event:info] [pid 3039:tid 7039] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:18:20.583800 2026] [core:info] [pid 3000:tid 7040] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//api/items/42
+[Thu Dec 03 09:18:21.591719 2026] [php:warn] [pid 3001:tid 7041] [client 198.51.100.12:50000] Synthetic warning for request /catalog
+[Thu Dec 03 09:18:22.599638 2026] [php:notice] [pid 3002:tid 7042] [client 203.0.113.8:50000] Connection to backend failed for request /search?q=sample
+[Thu Dec 03 09:18:23.607557 2026] [proxy:error] [pid 3003:tid 7043] [client 2001:db8::10:50000] Client denied by server configuration: /account
+[Thu Dec 03 09:18:24.615476 2026] [authz_core:error] [pid 3004:tid 7044] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:18:25.623395 2026] [auth_basic:error] [pid 3005:tid 7045] [client 192.0.2.10:50000] Request body exceeds configured limit for /private
+[Thu Dec 03 09:18:26.631314 2026] [cache:debug] [pid 3006:tid 7046] [client 198.51.100.12:50000] Upstream timed out while reading response for /service-unavailable
+[Thu Dec 03 09:18:27.639233 2026] [rewrite:trace1] [pid 3007:tid 7047] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /download/sample.zip
+[Thu Dec 03 09:18:28.647152 2026] [limit:warn] [pid 3008:tid 7048] [client 2001:db8::10:50000] Cache miss for /metrics
+[Thu Dec 03 09:18:29.655071 2026] [mpm_event:info] [pid 3009:tid 7049] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:18:30.662990 2026] [core:info] [pid 3010:tid 7050] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//
+[Thu Dec 03 09:18:31.670909 2026] [php:warn] [pid 3011:tid 7051] [client 198.51.100.12:50000] Synthetic warning for request /health
+[Thu Dec 03 09:18:32.678828 2026] [php:notice] [pid 3012:tid 7052] [client 203.0.113.8:50000] Connection to backend failed for request /assets/app.css
+[Thu Dec 03 09:18:33.686747 2026] [proxy:error] [pid 3013:tid 7053] [client 2001:db8::10:50000] Client denied by server configuration: /assets/app.js
+[Thu Dec 03 09:18:34.694666 2026] [authz_core:error] [pid 3014:tid 7054] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:18:35.702585 2026] [auth_basic:error] [pid 3015:tid 7055] [client 192.0.2.10:50000] Request body exceeds configured limit for /api/items/42
+[Thu Dec 03 09:18:36.710504 2026] [cache:debug] [pid 3016:tid 7056] [client 198.51.100.12:50000] Upstream timed out while reading response for /catalog
+[Thu Dec 03 09:18:37.718423 2026] [rewrite:trace1] [pid 3017:tid 7057] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /search?q=sample
+[Thu Dec 03 09:18:38.726342 2026] [limit:warn] [pid 3018:tid 7058] [client 2001:db8::10:50000] Cache miss for /account
+[Thu Dec 03 09:18:39.734261 2026] [mpm_event:info] [pid 3019:tid 7059] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:18:40.742180 2026] [core:info] [pid 3020:tid 7060] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//private
+[Thu Dec 03 09:18:41.750099 2026] [php:warn] [pid 3021:tid 7061] [client 198.51.100.12:50000] Synthetic warning for request /service-unavailable
+[Thu Dec 03 09:18:42.758018 2026] [php:notice] [pid 3022:tid 7062] [client 203.0.113.8:50000] Connection to backend failed for request /download/sample.zip
+[Thu Dec 03 09:18:43.765937 2026] [proxy:error] [pid 3023:tid 7063] [client 2001:db8::10:50000] Client denied by server configuration: /metrics
+[Thu Dec 03 09:18:44.773856 2026] [authz_core:error] [pid 3024:tid 7064] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:18:45.781775 2026] [auth_basic:error] [pid 3025:tid 7065] [client 192.0.2.10:50000] Request body exceeds configured limit for /
+[Thu Dec 03 09:18:46.789694 2026] [cache:debug] [pid 3026:tid 7066] [client 198.51.100.12:50000] Upstream timed out while reading response for /health
+[Thu Dec 03 09:18:47.797613 2026] [rewrite:trace1] [pid 3027:tid 7067] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /assets/app.css
+[Thu Dec 03 09:18:48.805532 2026] [limit:warn] [pid 3028:tid 7068] [client 2001:db8::10:50000] Cache miss for /assets/app.js
+[Thu Dec 03 09:18:49.813451 2026] [mpm_event:info] [pid 3029:tid 7069] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:18:50.821370 2026] [core:info] [pid 3030:tid 7070] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//api/items/42
+[Thu Dec 03 09:18:51.829289 2026] [php:warn] [pid 3031:tid 7071] [client 198.51.100.12:50000] Synthetic warning for request /catalog
+[Thu Dec 03 09:18:52.837208 2026] [php:notice] [pid 3032:tid 7072] [client 203.0.113.8:50000] Connection to backend failed for request /search?q=sample
+[Thu Dec 03 09:18:53.845127 2026] [proxy:error] [pid 3033:tid 7073] [client 2001:db8::10:50000] Client denied by server configuration: /account
+[Thu Dec 03 09:18:54.853046 2026] [authz_core:error] [pid 3034:tid 7074] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:18:55.860965 2026] [auth_basic:error] [pid 3035:tid 7075] [client 192.0.2.10:50000] Request body exceeds configured limit for /private
+[Thu Dec 03 09:18:56.868884 2026] [cache:debug] [pid 3036:tid 7076] [client 198.51.100.12:50000] Upstream timed out while reading response for /service-unavailable
+[Thu Dec 03 09:18:57.876803 2026] [rewrite:trace1] [pid 3037:tid 7077] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /download/sample.zip
+[Thu Dec 03 09:18:58.884722 2026] [limit:warn] [pid 3038:tid 7078] [client 2001:db8::10:50000] Cache miss for /metrics
+[Thu Dec 03 09:18:59.892641 2026] [mpm_event:info] [pid 3039:tid 7079] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:19:00.900560 2026] [core:info] [pid 3000:tid 7000] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//
+[Thu Dec 03 09:19:01.908479 2026] [php:warn] [pid 3001:tid 7001] [client 198.51.100.12:50000] Synthetic warning for request /health
+[Thu Dec 03 09:19:02.916398 2026] [php:notice] [pid 3002:tid 7002] [client 203.0.113.8:50000] Connection to backend failed for request /assets/app.css
+[Thu Dec 03 09:19:03.924317 2026] [proxy:error] [pid 3003:tid 7003] [client 2001:db8::10:50000] Client denied by server configuration: /assets/app.js
+[Thu Dec 03 09:19:04.932236 2026] [authz_core:error] [pid 3004:tid 7004] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:19:05.940155 2026] [auth_basic:error] [pid 3005:tid 7005] [client 192.0.2.10:50000] Request body exceeds configured limit for /api/items/42
+[Thu Dec 03 09:19:06.948074 2026] [cache:debug] [pid 3006:tid 7006] [client 198.51.100.12:50000] Upstream timed out while reading response for /catalog
+[Thu Dec 03 09:19:07.955993 2026] [rewrite:trace1] [pid 3007:tid 7007] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /search?q=sample
+[Thu Dec 03 09:19:08.963912 2026] [limit:warn] [pid 3008:tid 7008] [client 2001:db8::10:50000] Cache miss for /account
+[Thu Dec 03 09:19:09.971831 2026] [mpm_event:info] [pid 3009:tid 7009] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:19:10.979750 2026] [core:info] [pid 3010:tid 7010] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//private
+[Thu Dec 03 09:19:11.987669 2026] [php:warn] [pid 3011:tid 7011] [client 198.51.100.12:50000] Synthetic warning for request /service-unavailable
+[Thu Dec 03 09:19:12.995588 2026] [php:notice] [pid 3012:tid 7012] [client 203.0.113.8:50000] Connection to backend failed for request /download/sample.zip
+[Thu Dec 03 09:19:13.003507 2026] [proxy:error] [pid 3013:tid 7013] [client 2001:db8::10:50000] Client denied by server configuration: /metrics
+[Thu Dec 03 09:19:14.011426 2026] [authz_core:error] [pid 3014:tid 7014] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:19:15.019345 2026] [auth_basic:error] [pid 3015:tid 7015] [client 192.0.2.10:50000] Request body exceeds configured limit for /
+[Thu Dec 03 09:19:16.027264 2026] [cache:debug] [pid 3016:tid 7016] [client 198.51.100.12:50000] Upstream timed out while reading response for /health
+[Thu Dec 03 09:19:17.035183 2026] [rewrite:trace1] [pid 3017:tid 7017] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /assets/app.css
+[Thu Dec 03 09:19:18.043102 2026] [limit:warn] [pid 3018:tid 7018] [client 2001:db8::10:50000] Cache miss for /assets/app.js
+[Thu Dec 03 09:19:19.051021 2026] [mpm_event:info] [pid 3019:tid 7019] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:19:20.058940 2026] [core:info] [pid 3020:tid 7020] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//api/items/42
+[Thu Dec 03 09:19:21.066859 2026] [php:warn] [pid 3021:tid 7021] [client 198.51.100.12:50000] Synthetic warning for request /catalog
+[Thu Dec 03 09:19:22.074778 2026] [php:notice] [pid 3022:tid 7022] [client 203.0.113.8:50000] Connection to backend failed for request /search?q=sample
+[Thu Dec 03 09:19:23.082697 2026] [proxy:error] [pid 3023:tid 7023] [client 2001:db8::10:50000] Client denied by server configuration: /account
+[Thu Dec 03 09:19:24.090616 2026] [authz_core:error] [pid 3024:tid 7024] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:19:25.098535 2026] [auth_basic:error] [pid 3025:tid 7025] [client 192.0.2.10:50000] Request body exceeds configured limit for /private
+[Thu Dec 03 09:19:26.106454 2026] [cache:debug] [pid 3026:tid 7026] [client 198.51.100.12:50000] Upstream timed out while reading response for /service-unavailable
+[Thu Dec 03 09:19:27.114373 2026] [rewrite:trace1] [pid 3027:tid 7027] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /download/sample.zip
+[Thu Dec 03 09:19:28.122292 2026] [limit:warn] [pid 3028:tid 7028] [client 2001:db8::10:50000] Cache miss for /metrics
+[Thu Dec 03 09:19:29.130211 2026] [mpm_event:info] [pid 3029:tid 7029] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:19:30.138130 2026] [core:info] [pid 3030:tid 7030] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//
+[Thu Dec 03 09:19:31.146049 2026] [php:warn] [pid 3031:tid 7031] [client 198.51.100.12:50000] Synthetic warning for request /health
+[Thu Dec 03 09:19:32.153968 2026] [php:notice] [pid 3032:tid 7032] [client 203.0.113.8:50000] Connection to backend failed for request /assets/app.css
+[Thu Dec 03 09:19:33.161887 2026] [proxy:error] [pid 3033:tid 7033] [client 2001:db8::10:50000] Client denied by server configuration: /assets/app.js
+[Thu Dec 03 09:19:34.169806 2026] [authz_core:error] [pid 3034:tid 7034] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:19:35.177725 2026] [auth_basic:error] [pid 3035:tid 7035] [client 192.0.2.10:50000] Request body exceeds configured limit for /api/items/42
+[Thu Dec 03 09:19:36.185644 2026] [cache:debug] [pid 3036:tid 7036] [client 198.51.100.12:50000] Upstream timed out while reading response for /catalog
+[Thu Dec 03 09:19:37.193563 2026] [rewrite:trace1] [pid 3037:tid 7037] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /search?q=sample
+[Thu Dec 03 09:19:38.201482 2026] [limit:warn] [pid 3038:tid 7038] [client 2001:db8::10:50000] Cache miss for /account
+[Thu Dec 03 09:19:39.209401 2026] [mpm_event:info] [pid 3039:tid 7039] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:19:40.217320 2026] [core:info] [pid 3000:tid 7040] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//private
+[Thu Dec 03 09:19:41.225239 2026] [php:warn] [pid 3001:tid 7041] [client 198.51.100.12:50000] Synthetic warning for request /service-unavailable
+[Thu Dec 03 09:19:42.233158 2026] [php:notice] [pid 3002:tid 7042] [client 203.0.113.8:50000] Connection to backend failed for request /download/sample.zip
+[Thu Dec 03 09:19:43.241077 2026] [proxy:error] [pid 3003:tid 7043] [client 2001:db8::10:50000] Client denied by server configuration: /metrics
+[Thu Dec 03 09:19:44.248996 2026] [authz_core:error] [pid 3004:tid 7044] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:19:45.256915 2026] [auth_basic:error] [pid 3005:tid 7045] [client 192.0.2.10:50000] Request body exceeds configured limit for /
+[Thu Dec 03 09:19:46.264834 2026] [cache:debug] [pid 3006:tid 7046] [client 198.51.100.12:50000] Upstream timed out while reading response for /health
+[Thu Dec 03 09:19:47.272753 2026] [rewrite:trace1] [pid 3007:tid 7047] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /assets/app.css
+[Thu Dec 03 09:19:48.280672 2026] [limit:warn] [pid 3008:tid 7048] [client 2001:db8::10:50000] Cache miss for /assets/app.js
+[Thu Dec 03 09:19:49.288591 2026] [mpm_event:info] [pid 3009:tid 7049] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:19:50.296510 2026] [core:info] [pid 3010:tid 7050] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//api/items/42
+[Thu Dec 03 09:19:51.304429 2026] [php:warn] [pid 3011:tid 7051] [client 198.51.100.12:50000] Synthetic warning for request /catalog
+[Thu Dec 03 09:19:52.312348 2026] [php:notice] [pid 3012:tid 7052] [client 203.0.113.8:50000] Connection to backend failed for request /search?q=sample
+[Thu Dec 03 09:19:53.320267 2026] [proxy:error] [pid 3013:tid 7053] [client 2001:db8::10:50000] Client denied by server configuration: /account
+[Thu Dec 03 09:19:54.328186 2026] [authz_core:error] [pid 3014:tid 7054] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:19:55.336105 2026] [auth_basic:error] [pid 3015:tid 7055] [client 192.0.2.10:50000] Request body exceeds configured limit for /private
+[Thu Dec 03 09:19:56.344024 2026] [cache:debug] [pid 3016:tid 7056] [client 198.51.100.12:50000] Upstream timed out while reading response for /service-unavailable
+[Thu Dec 03 09:19:57.351943 2026] [rewrite:trace1] [pid 3017:tid 7057] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /download/sample.zip
+[Thu Dec 03 09:19:58.359862 2026] [limit:warn] [pid 3018:tid 7058] [client 2001:db8::10:50000] Cache miss for /metrics
+[Thu Dec 03 09:19:59.367781 2026] [mpm_event:info] [pid 3019:tid 7059] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:20:00.375700 2026] [core:info] [pid 3020:tid 7060] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//
+[Thu Dec 03 09:20:01.383619 2026] [php:warn] [pid 3021:tid 7061] [client 198.51.100.12:50000] Synthetic warning for request /health
+[Thu Dec 03 09:20:02.391538 2026] [php:notice] [pid 3022:tid 7062] [client 203.0.113.8:50000] Connection to backend failed for request /assets/app.css
+[Thu Dec 03 09:20:03.399457 2026] [proxy:error] [pid 3023:tid 7063] [client 2001:db8::10:50000] Client denied by server configuration: /assets/app.js
+[Thu Dec 03 09:20:04.407376 2026] [authz_core:error] [pid 3024:tid 7064] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:20:05.415295 2026] [auth_basic:error] [pid 3025:tid 7065] [client 192.0.2.10:50000] Request body exceeds configured limit for /api/items/42
+[Thu Dec 03 09:20:06.423214 2026] [cache:debug] [pid 3026:tid 7066] [client 198.51.100.12:50000] Upstream timed out while reading response for /catalog
+[Thu Dec 03 09:20:07.431133 2026] [rewrite:trace1] [pid 3027:tid 7067] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /search?q=sample
+[Thu Dec 03 09:20:08.439052 2026] [limit:warn] [pid 3028:tid 7068] [client 2001:db8::10:50000] Cache miss for /account
+[Thu Dec 03 09:20:09.446971 2026] [mpm_event:info] [pid 3029:tid 7069] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle
+[Thu Dec 03 09:20:10.454890 2026] [core:info] [pid 3030:tid 7070] [client 192.0.2.10:50000] File does not exist: /var/www/example.invalid//private
+[Thu Dec 03 09:20:11.462809 2026] [php:warn] [pid 3031:tid 7071] [client 198.51.100.12:50000] Synthetic warning for request /service-unavailable
+[Thu Dec 03 09:20:12.470728 2026] [php:notice] [pid 3032:tid 7072] [client 203.0.113.8:50000] Connection to backend failed for request /download/sample.zip
+[Thu Dec 03 09:20:13.478647 2026] [proxy:error] [pid 3033:tid 7073] [client 2001:db8::10:50000] Client denied by server configuration: /metrics
+[Thu Dec 03 09:20:14.486566 2026] [authz_core:error] [pid 3034:tid 7074] [client 2001:db8:1::20:50000] Authentication failed for synthetic user
+[Thu Dec 03 09:20:15.494485 2026] [auth_basic:error] [pid 3035:tid 7075] [client 192.0.2.10:50000] Request body exceeds configured limit for /
+[Thu Dec 03 09:20:16.502404 2026] [cache:debug] [pid 3036:tid 7076] [client 198.51.100.12:50000] Upstream timed out while reading response for /health
+[Thu Dec 03 09:20:17.510323 2026] [rewrite:trace1] [pid 3037:tid 7077] [client 203.0.113.8:50000] PHP Notice: Synthetic diagnostic for /assets/app.css
+[Thu Dec 03 09:20:18.518242 2026] [limit:warn] [pid 3038:tid 7078] [client 2001:db8::10:50000] Cache miss for /assets/app.js
+[Thu Dec 03 09:20:19.526161 2026] [mpm_event:info] [pid 3039:tid 7079] [client 2001:db8:1::20:50000] Worker score: 4 busy, 24 idle

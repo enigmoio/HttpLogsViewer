@@ -62,7 +62,8 @@
 - [x] Resaltado de fila activa y acciones del portapapeles (Copiar fila, Copiar IP).
 
 ### 🔹 FASE 5: Corrección de Carga y Dataset Seguro
-- [x] Crear dataset seguro en `data/samples/access_log`.
+- [x] Crear datasets sintéticos de tamaños similares en `data/samples/access_log` y `data/samples/error_log`.
+- [x] Excluir `data/logs/` de Git para no publicar logs reales o datos sensibles.
 - [x] Abrir archivos mediante selector web de Tauri/HTML sin restricción de extensión.
 - [x] Conservar líneas no vacías en el frontend y parsear el rango visible mediante Rust.
 - [x] Eliminar la opción sintética de carga de ejemplo.

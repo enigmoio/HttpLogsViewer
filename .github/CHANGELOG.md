@@ -29,13 +29,15 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 - Virtualización con scroll a 60 FPS mediante cálculo dinámico de filas visibles y espaciador fantasma.
 - Sistema de filtros en tiempo real para códigos HTTP (2xx, 3xx, 4xx, 5xx, específicos), IP, Request, User-Agent y Referer.
 - Modularización de plantillas HTML independientes por componente en `src-frontend/components/` (`menu-bar.html`, `tool-bar.html`, `log-table.html`).
-- Archivo de prueba seguro y representativo en `data/samples/access_log`.
+- Fixtures sintéticos, seguros y representativos de 320 registros en `data/samples/access_log` y `data/samples/error_log`.
+- Exclusión de `data/logs/` para mantener fuera de Git logs locales potencialmente sensibles.
 - Visibilidad condicional de opciones y logs de prueba restringida a Modo Debug (`?debug=1`, `debug=true` o localhost).
 - Documentación completa para agentes y desarrolladores en `AGENTS.md`, `.github/ARCHITECTURE.md`, `.github/FUNCTIONALITY.md` y `.github/plans/`.
 
 ### Cambiado
 - El flujo actual del selector usa `FileReader`, almacena líneas no vacías en el modelo frontend y parsea en Rust únicamente el rango visible.
 - `open_and_index_file` y `get_log_lines` permanecen disponibles como flujo de indexación por offsets, pero todavía no están conectados al selector principal.
+- Los ejemplos compartidos se mantienen en `data/samples/`; `data/logs/` queda reservado para archivos reales locales.
 
 ### Corregido
 - GeoIP usa `std::net::IpAddr`, por lo que IPv4 e IPv6 inválidas no provocan desbordamientos ni fallos de slicing.

@@ -18,7 +18,10 @@ LogViewer/
 │   └── FUNCTIONALITY.md
 ├── data/
 │   ├── geoip/
-│   └── samples/
+│   ├── samples/
+│   │   ├── access_log
+│   │   └── error_log
+│   └── logs/
 ├── src-tauri/
 │   ├── Cargo.toml
 │   ├── tauri.conf.json
@@ -48,6 +51,9 @@ LogViewer/
         ├── tailwindcss.js
         └── vue.esm-browser.js
 ```
+
+`data/samples/` conserva ejemplos sintéticos versionados. `data/logs/` se reserva
+para logs locales no versionados y potencialmente sensibles.
 
 ## Backend Rust
 

@@ -105,4 +105,8 @@ En cualquier otro caso se muestra `-`. No existe todavía una advertencia visual
 
 ## Datos de Prueba
 
-`data/samples/access_log` se conserva como log representativo para pruebas manuales. No se carga automáticamente ni se muestra como opción de la interfaz.
+`data/samples/access_log` es un archivo sintético versionado que cubre CLF, Combined,
+IPv4, IPv6, códigos de varios rangos, valores `-` y una línea malformada. No se carga
+automáticamente ni se muestra como opción de la interfaz. `data/samples/error_log`
+aporta 320 eventos Apache de distintos niveles y módulos; ambos ejemplos tienen 320
+registros. Los logs locales reales se conservan fuera de Git en `data/logs/`.

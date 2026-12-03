@@ -10,6 +10,9 @@
 # GeoIP databases are downloaded separately
 *.mmdb
 
+# Local logs may contain real traffic and sensitive data
+/data/logs/
+
 # Editor and OS files
 .vscode/settings.json
 .idea/
