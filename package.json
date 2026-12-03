@@ -1,0 +1,8 @@
+{
+    "name": "http-logs-viewer",
+    "version": "0.1.0",
+    "description": "HTTP Logs Viewer nativo clásico con Tauri v2 y Vue 3 ESM",
+    "private": true,
+    "license": "MIT"
+}
+

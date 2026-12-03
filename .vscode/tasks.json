@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "App: Ejecutar Nativa (Tauri Desktop)",
+      "type": "shell",
+      "command": "cargo run",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "App: Lanzar Binario Ya Compilado",
+      "type": "shell",
+      "command": ".\\target\\debug\\log-viewer.exe",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend: Servidor Dev Rápido (Python)",
+      "type": "shell",
+      "command": "python -m http.server 4173 --directory src-frontend",
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build: Compilar Debug",
+      "type": "shell",
+      "command": "cargo build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "Build: Compilar Release (Producción)",
+      "type": "shell",
+      "command": "cargo build --release",
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "Clean: Liberar Espacio (cargo clean)",
+      "type": "shell",
+      "command": "cargo clean",
+      "problemMatcher": []
+    }
+  ]
+}

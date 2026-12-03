@@ -1,0 +1,100 @@
+# HTTP Logs Viewer
+
+Visor de escritorio para inspeccionar registros HTTP en formato Common Log Format (CLF) o Combined Log Format. La aplicación combina una tabla densa con virtualización en el frontend y un backend nativo Rust/Tauri para el parseo de líneas y la geolocalización de IP.
+
+**Stack:** Tauri v2 + Rust, Vue 3 ESM y Tailwind CSS autónomo, sin herramienta de empaquetado ni dependencias NPM en el frontend.
+
+## Estado Actual
+
+- MVP funcional en desarrollo activo, versión `0.1.0`.
+- La apertura actual del selector usa `FileReader`, conserva las líneas no vacías en memoria y envía únicamente el rango visible a Rust para parsearlo.
+- Existe además un flujo nativo de indexación por offsets con `BufReader` y `Seek`, preparado para lectura directa desde disco.
+- Las filas visibles se virtualizan mediante una altura fija de `24px` y un buffer superior/inferior.
+- Las columnas se pueden mostrar u ocultar desde `Ver > Columnas`.
+- La geolocalización es opcional: si la base MaxMind no está disponible, la columna muestra `-`.
+
+## Características
+
+- Tabla de escritorio compacta con cabecera fija y selección de filas.
+- Filtros por estado HTTP, IP, request, User-Agent y Referer.
+- Visualización por rangos 2xx, 3xx, 4xx y 5xx.
+- Copia de registro completo o IP desde el menú `Editar`.
+- Soporte para CLF, Combined Log Format, IPv4 e IPv6.
+- Resolución opcional de país ISO mediante MaxMind GeoLite2/GeoIP2 `.mmdb`.
+- Frontend compuesto por módulos y templates independientes, sin Node.js ni NPM.
+
+## Requisitos
+
+- Rust estable con Cargo.
+- Dependencias nativas requeridas por Tauri v2 en el sistema operativo.
+- Python solo si se desea servir el frontend directamente en un navegador durante el desarrollo.
+
+## Configuración GeoIP
+
+1. Copiar `.env.example` como `.env`.
+2. Descargar la base MaxMind con una cuenta/licencia válida.
+3. Ajustar `GEOIP_DB_PATH` en `.env`:
+
+```ini
+GEOIP_DB_PATH=data/geoip/GeoLite2-Country.mmdb
+```
+
+La ruta indicada en `.env` es la única ruta consultada. No hay detección automática de otros nombres o carpetas. Los archivos `.env` y `*.mmdb` están excluidos de Git; sí se conserva `.env.example` como plantilla.
+
+## Estructura del Proyecto
+
+```text
+LogViewer/
+├── .github/                  # Arquitectura, funcionalidad, changelog y planes
+├── data/
+│   ├── samples/              # Logs de prueba seguros
+│   └── geoip/                # Ubicación local recomendada para el .mmdb
+├── src-tauri/                # Backend Rust/Tauri
+│   └── src/
+│       ├── commands.rs       # Comandos IPC expuestos a Tauri
+│       ├── geoip.rs          # Carga y consultas MaxMind
+│       ├── models.rs         # DTO y respuestas serializables
+│       ├── parser.rs         # Regex y parseo de líneas
+│       ├── state.rs          # Estado compartido de la aplicación
+│       ├── lib.rs            # Registro de módulos y arranque de Tauri
+│       └── main.rs           # Entrada del ejecutable
+└── src-frontend/             # Frontend con ES Modules nativos
+    ├── app.js
+    ├── index.html
+    ├── style.css
+    ├── core/                 # Modelo reactivo y servicio Tauri
+    ├── components/           # Componentes Vue y templates HTML
+    └── libs/                 # Vue ESM y Tailwind autónomos
+```
+
+## Desarrollo
+
+Los comandos se ejecutan desde la raíz. El workspace de Cargo está configurado en `Cargo.toml`.
+
+| Acción | Comando | Tarea VS Code |
+|---|---|---|
+| Ejecutar aplicación | `cargo run` | `App: Ejecutar Nativa (Tauri Desktop)` |
+| Verificar Rust | `cargo check` | - |
+| Compilar debug | `cargo build` | `Build: Compilar Debug` |
+| Compilar release | `cargo build --release` | `Build: Compilar Release (Producción)` |
+| Ejecutar binario compilado | `.\target\debug\log-viewer.exe` | `App: Lanzar Binario Ya Compilado` |
+| Servir solo el frontend | `python -m http.server 4173 --directory src-frontend` | `Frontend: Servidor Dev Rápido (Python)` |
+| Limpiar artefactos | `cargo clean` | `Clean: Liberar Espacio (cargo clean)` |
+
+El modo navegador puede cargar y mostrar la interfaz, pero las funciones de parseo que llaman a Tauri no estarán disponibles.
+
+## Documentación para Desarrollo
+
+- `AGENTS.md`: reglas obligatorias y guía para agentes.
+- `.github/ARCHITECTURE.md`: estructura, módulos y flujo de datos.
+- `.github/FUNCTIONALITY.md`: comportamiento visible y formatos admitidos.
+- `.github/CHANGELOG.md`: historial de cambios.
+- `.github/plans/`: decisiones y estado de cada versión.
+
+## Licencia
+
+Distribuido bajo la licencia MIT. Consulta `LICENSE` para conocer el texto completo.
+
+## Limpieza de Cachés
+
+`cargo clean` elimina los artefactos locales de `target/`, no la caché global de Cargo. Para limpiar paquetes descargados en Windows se puede borrar el contenido de `%USERPROFILE%\.cargo\registry\cache`; Cargo volverá a descargarlo cuando sea necesario.

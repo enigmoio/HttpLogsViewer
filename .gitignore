@@ -1,0 +1,17 @@
+# Build output
+/target/
+/src-tauri/target/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# GeoIP databases are downloaded separately
+*.mmdb
+
+# Editor and OS files
+.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db

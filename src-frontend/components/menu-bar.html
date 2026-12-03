@@ -1,0 +1,88 @@
+<div class="menubar-container">
+    <!-- Menú Archivo -->
+    <div class="relative group">
+        <button class="menu-btn active-title">Archivo</button>
+        <div class="menu-dropdown min-w-44">
+            <button @click="triggerOpenDialog" class="menu-item justify-between">
+                <span>Abrir archivo de log...</span>
+                <span class="menu-shortcut">Ctrl+O</span>
+            </button>
+            <div class="menu-divider"></div>
+            <button @click="clearFile" class="menu-item">
+                Cerrar archivo
+            </button>
+        </div>
+    </div>
+
+    <!-- Menú Editar -->
+    <div class="relative group">
+        <button class="menu-btn">Editar</button>
+        <div class="menu-dropdown min-w-40">
+            <button @click="copySelectedRow" class="menu-item">Copiar registro</button>
+            <button @click="copySelectedIp" class="menu-item">Copiar IP</button>
+        </div>
+    </div>
+
+    <!-- Menú Ver -->
+    <div class="relative group">
+        <button class="menu-btn">Ver</button>
+        <div class="menu-dropdown min-w-44">
+            <!-- Submenú Columnas con flecha a la derecha -->
+            <div class="relative group/sub">
+                <div class="menu-item flex justify-between items-center cursor-pointer">
+                    <span>Columnas</span>
+                    <span class="text-[10px] text-neutral-400">▶</span>
+                </div>
+                <!-- Menú desplegable lateral con checkboxes a la izquierda -->
+                <div class="menu-subdropdown min-w-48">
+                    <button @click="toggleColumn('lineNum')" class="menu-item flex items-center">
+                        <span class="menu-check-icon">{{ columns.lineNum ? '✓' : '' }}</span>
+                        <span># (Línea)</span>
+                    </button>
+                    <button @click="toggleColumn('ip')" class="menu-item flex items-center">
+                        <span class="menu-check-icon">{{ columns.ip ? '✓' : '' }}</span>
+                        <span>IP Address</span>
+                    </button>
+                    <button @click="toggleColumn('datetime')" class="menu-item flex items-center">
+                        <span class="menu-check-icon">{{ columns.datetime ? '✓' : '' }}</span>
+                        <span>Date / Time</span>
+                    </button>
+                    <button @click="toggleColumn('status')" class="menu-item flex items-center">
+                        <span class="menu-check-icon">{{ columns.status ? '✓' : '' }}</span>
+                        <span>Status</span>
+                    </button>
+                    <button @click="toggleColumn('size')" class="menu-item flex items-center">
+                        <span class="menu-check-icon">{{ columns.size ? '✓' : '' }}</span>
+                        <span>Size (bytes)</span>
+                    </button>
+                    <button @click="toggleColumn('geo')" class="menu-item flex items-center">
+                        <span class="menu-check-icon">{{ columns.geo ? '✓' : '' }}</span>
+                        <span>Geo</span>
+                    </button>
+                    <button @click="toggleColumn('request')" class="menu-item flex items-center">
+                        <span class="menu-check-icon">{{ columns.request ? '✓' : '' }}</span>
+                        <span>Request</span>
+                    </button>
+                    <button @click="toggleColumn('referer')" class="menu-item flex items-center">
+                        <span class="menu-check-icon">{{ columns.referer ? '✓' : '' }}</span>
+                        <span>Referer</span>
+                    </button>
+                    <button @click="toggleColumn('userAgent')" class="menu-item flex items-center">
+                        <span class="menu-check-icon">{{ columns.userAgent ? '✓' : '' }}</span>
+                        <span>User Agent</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menú Ayuda -->
+    <div class="relative group">
+        <button class="menu-btn">Ayuda</button>
+        <div class="menu-dropdown min-w-40">
+            <button @click="showAbout" class="menu-item">Acerca de...</button>
+        </div>
+    </div>
+
+    <input type="file" ref="fileInput" class="hidden" accept="" @change="handleFileChange" />
+</div>

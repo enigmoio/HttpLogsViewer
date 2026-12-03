@@ -1,0 +1,45 @@
+<div class="toolbar-container">
+    <div class="toolbar-group">
+        <label for="filter-status" class="toolbar-label">Status:</label>
+        <select id="filter-status" v-model="localFilters.status" @change="applyFilters" class="toolbar-select">
+            <option value="ALL">Todos</option>
+            <option value="2xx">2xx Éxito</option>
+            <option value="3xx">3xx Redirección</option>
+            <option value="4xx">4xx Error Cliente</option>
+            <option value="5xx">5xx Error Servidor</option>
+            <option value="200">200 OK</option>
+            <option value="403">403 Forbidden</option>
+            <option value="404">404 Not Found</option>
+            <option value="500">500 Server Error</option>
+        </select>
+    </div>
+
+    <div class="toolbar-group">
+        <label for="filter-ip" class="toolbar-label">IP:</label>
+        <input type="text" id="filter-ip" v-model="localFilters.ip" @keydown.enter="applyFilters" placeholder="Ej. 192.168." class="toolbar-input w-28 font-mono" />
+    </div>
+
+    <div class="toolbar-group">
+        <label for="filter-request" class="toolbar-label">Request:</label>
+        <input type="text" id="filter-request" v-model="localFilters.request" @keydown.enter="applyFilters" placeholder="Ej. GET /api" class="toolbar-input w-36 font-mono" />
+    </div>
+
+    <div class="toolbar-group">
+        <label for="filter-ua" class="toolbar-label">User Agent:</label>
+        <input type="text" id="filter-ua" v-model="localFilters.userAgent" @keydown.enter="applyFilters" placeholder="Ej. Chrome, bot" class="toolbar-input w-32" />
+    </div>
+
+    <div class="toolbar-group">
+        <label for="filter-referer" class="toolbar-label">Referer:</label>
+        <input type="text" id="filter-referer" v-model="localFilters.referer" @keydown.enter="applyFilters" placeholder="Ej. google.com" class="toolbar-input w-28" />
+    </div>
+
+    <div class="toolbar-group ml-auto">
+        <button @click="applyFilters" id="btn-apply-filters" class="btn-primary">
+            Aplicar Filtro
+        </button>
+        <button @click="resetFilters" id="btn-reset-filters" class="btn-secondary">
+            Limpiar
+        </button>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+<div class="table-container">
+    <!-- Viewport con scroll nativo unificado (horizontal y vertical) -->
+    <div ref="viewportRef" @scroll="onScroll" class="flex-1 overflow-auto relative">
+        <!-- Encabezado Sticky superior (se mueve horizontalmente con el scroll, anclado arriba en vertical) -->
+        <div class="table-header-row shadow-xs">
+            <div v-if="columns.lineNum" class="table-header-cell col-num">#</div>
+            <div v-if="columns.ip" class="table-header-cell col-ip">IP Address</div>
+            <div v-if="columns.datetime" class="table-header-cell col-date">Date / Time</div>
+            <div v-if="columns.status" class="table-header-cell col-status">Status</div>
+            <div v-if="columns.size" class="table-header-cell col-size">Size (bytes)</div>
+            <div v-if="columns.geo" class="table-header-cell col-geo">Geo</div>
+            <div v-if="columns.request" class="table-header-cell col-request">Request</div>
+            <div v-if="columns.referer" class="table-header-cell col-referer">Referer</div>
+            <div v-if="columns.userAgent" class="table-header-cell col-ua">User Agent</div>
+        </div>
+
+        <!-- Contenedor del scroll virtual con altura total fantasma -->
+        <div :style="{ height: totalSpacerHeight + 'px' }" class="relative min-w-max">
+            <!-- Contenedor trasladado en Y con filas visibles -->
+            <div :style="{ transform: 'translateY(' + scrollOffsetY + 'px)' }" class="absolute top-0 left-0 right-0 flex flex-col pointer-events-auto">
+                <!-- Mensaje cuando está vacío -->
+                <div v-if="filteredCount === 0" class="p-8 text-center text-neutral-400 italic font-sans min-w-[800px]">
+                    {{ totalLines === 0 ? 'Abra un archivo de log para comenzar' : 'No hay registros que coincidan con los filtros aplicados' }}
+                </div>
+
+                <!-- Filas visibles generadas reactivamente -->
+                <div
+                    v-for="(row, idx) in visibleRows"
+                    :key="row.id"
+                    :data-row-id="row.id"
+                    @click="selectRow(row.id)"
+                    :class="getRowClass(row, idx)"
+                    :style="{ height: rowHeight + 'px' }"
+                >
+                    <div v-if="columns.lineNum" :class="['table-cell col-num', selectedRowId === row.id ? 'text-blue-200' : 'text-neutral-400']">
+                        {{ row.id + 1 }}
+                    </div>
+                    <div v-if="columns.ip" :class="['table-cell col-ip', selectedRowId === row.id ? 'text-white' : '']">
+                        {{ row.ip }}
+                    </div>
+                    <div v-if="columns.datetime" :class="['table-cell col-date', selectedRowId === row.id ? 'text-blue-100' : 'opacity-85']">
+                        {{ row.datetime }}
+                    </div>
+                    <div v-if="columns.status" class="table-cell col-status">
+                        <span :class="getStatusBadgeClass(row.status, selectedRowId === row.id)">
+                            {{ row.status || '-' }}
+                        </span>
+                    </div>
+                    <div v-if="columns.size" :class="['table-cell col-size', selectedRowId === row.id ? 'text-white' : '']">
+                        {{ row.size ? row.size.toLocaleString() : '-' }}
+                    </div>
+                    <div v-if="columns.geo" :class="['table-cell col-geo', selectedRowId === row.id ? 'text-blue-100' : 'opacity-75']">
+                        {{ row.country }}
+                    </div>
+                    <div v-if="columns.request" :class="['table-cell col-request', selectedRowId === row.id ? 'text-white' : '']">
+                        {{ row.request }}
+                    </div>
+                    <div v-if="columns.referer" :class="['table-cell col-referer', selectedRowId === row.id ? 'text-blue-100' : 'opacity-85']">
+                        {{ row.referer }}
+                    </div>
+                    <div v-if="columns.userAgent" :class="['table-cell col-ua', selectedRowId === row.id ? 'text-blue-100' : 'opacity-85']">
+                        {{ row.user_agent }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de Estado Inferior -->
+    <div class="status-bar">
+        <div>{{ statusMessage }}</div>
+        <div>{{ filteredCount.toLocaleString() }} de {{ totalLines.toLocaleString() }} registros</div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTTP Logs Viewer</title>
+    <!-- Tailwind CSS autónomo local -->
+    <script src="./libs/tailwindcss.js"></script>
+    <!-- Estilos base y scrollbars compactos -->
+    <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="h-full flex flex-col bg-neutral-100 overflow-hidden text-neutral-900">
+    <!-- Contenedor Raíz de Vue 3 -->
+    <div id="app" class="h-full flex flex-col overflow-hidden">
+        <!-- Barra de Menús -->
+        <menu-bar class="shrink-0"></menu-bar>
+
+        <!-- Barra de Herramientas y Filtros -->
+        <tool-bar class="shrink-0"></tool-bar>
+
+        <!-- Tabla Principal con Scroll Virtual -->
+        <log-table class="flex-1 overflow-hidden relative"></log-table>
+    </div>
+
+    <!-- Inicializador ESM del Frontend -->
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
