@@ -103,4 +103,48 @@ Distribuido bajo la licencia MIT. Consulta `LICENSE` para conocer el texto compl
 
 ## Limpieza de Cachés
 
-`cargo clean` elimina los artefactos locales de `target/`, no la caché global de Cargo. Para limpiar paquetes descargados en Windows se puede borrar el contenido de `%USERPROFILE%\.cargo\registry\cache`; Cargo volverá a descargarlo cuando sea necesario.
+Para limpiar solo los artefactos de compilación de este repositorio:
+
+```powershell
+cargo clean
+```
+
+Para revisar y limpiar periódicamente las cachés globales de Cargo con
+`cargo-cache`:
+
+```powershell
+cargo cache
+cargo cache -a
+```
+
+El primer comando muestra el tamaño ocupado; el segundo elimina checkouts de
+fuentes y repositorios Git que se pueden reconstruir. Para previsualizar cualquier
+autolimpieza:
+
+```powershell
+cargo cache -a -n
+```
+
+Para eliminar crates que no aparecen referenciados por ningún `Cargo.toml`:
+
+```powershell
+cargo cache clean-unref
+```
+
+Si `cargo-cache` no está instalado:
+
+```powershell
+cargo install cargo-cache
+```
+
+Como último recurso, se pueden borrar manualmente los paquetes descargados en
+Windows:
+
+```powershell
+Remove-Item -Recurse -Force "$env:USERPROFILE\.cargo\registry\cache"
+Remove-Item -Recurse -Force "$env:USERPROFILE\.cargo\registry\src"
+```
+
+La limpieza global afecta a todos los proyectos Rust del equipo. Cargo volverá a
+descargar lo necesario durante la próxima compilación, por lo que `cargo clean` es
+la opción habitual para este proyecto.

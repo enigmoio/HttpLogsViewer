@@ -38,6 +38,7 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 - El flujo actual del selector usa `FileReader`, almacena líneas no vacías en el modelo frontend y parsea en Rust únicamente el rango visible.
 - `open_and_index_file` y `get_log_lines` permanecen disponibles como flujo de indexación por offsets, pero todavía no están conectados al selector principal.
 - Los ejemplos compartidos se mantienen en `data/samples/`; `data/logs/` queda reservado para archivos reales locales.
+- Documentación de limpieza local con `cargo clean`, limpieza global con `cargo-cache` y borrado manual de emergencia en Windows.
 
 ### Corregido
 - GeoIP usa `std::net::IpAddr`, por lo que IPv4 e IPv6 inválidas no provocan desbordamientos ni fallos de slicing.
