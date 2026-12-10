@@ -6,6 +6,7 @@ import { createApp } from './libs/vue.esm-browser.js';
 import { MenuBarComponent } from './components/menu-bar.js';
 import { ToolBarComponent } from './components/tool-bar.js';
 import { LogTableComponent } from './components/log-table.js';
+import { logService } from './core/log-service.js';
 
 // Carga asíncrona de plantillas HTML externas e inicialización de Vue
 async function initApp() {
@@ -54,4 +55,12 @@ async function initApp() {
 // Inicialización al cargar el DOM completo
 window.addEventListener('DOMContentLoaded', () => {
     initApp();
+});
+
+window.addEventListener('error', (event) => {
+    logService.reportError('window.error', event.error || event.message);
+});
+
+window.addEventListener('unhandledrejection', (event) => {
+    logService.reportError('unhandledrejection', event.reason);
 });

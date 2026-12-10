@@ -10,7 +10,6 @@ export const logModel = reactive({
     filePath: null,
     fileName: 'Sin archivo cargado',
     totalLines: 0,
-    rawLines: [],
 
     // Fila seleccionada en la vista
     selectedRowId: null,
@@ -47,11 +46,10 @@ export const logModel = reactive({
     statusMessage: 'Listo',
 
     // Actualiza metadatos al cargar un nuevo archivo
-    setFileLoaded(path, name, totalLines, lines = []) {
+    setFileLoaded(path, name, totalLines) {
         this.filePath = path;
         this.fileName = name;
         this.totalLines = totalLines;
-        this.rawLines = lines;
         this.selectedRowId = null;
         this.isLoading = false;
         this.statusMessage = `Cargado: ${name} (${totalLines.toLocaleString()} registros)`;
@@ -62,9 +60,15 @@ export const logModel = reactive({
         this.filePath = null;
         this.fileName = 'Sin archivo cargado';
         this.totalLines = 0;
-        this.rawLines = [];
         this.selectedRowId = null;
+        this.isLoading = false;
         this.statusMessage = 'Archivo cerrado';
+    },
+
+    // Conserva el fallo visible y restablece el indicador de carga.
+    setLoadError(message) {
+        this.isLoading = false;
+        this.statusMessage = `Error: ${message}`;
     },
 
     // Aplica o modifica filtros de búsqueda

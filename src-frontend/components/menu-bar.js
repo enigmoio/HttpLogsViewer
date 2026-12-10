@@ -1,7 +1,5 @@
 /**
  * Componente Vue: Barra de Menús Superior.
- * Proporciona opciones clásicas de escritorio: Archivo, Editar, Ver y Ayuda.
- * Respeta la directriz de retorno único.
  */
 import { computed } from '../libs/vue.esm-browser.js';
 import { logModel } from '../core/log-model.js';
@@ -10,67 +8,89 @@ import { logService } from '../core/log-service.js';
 export const MenuBarComponent = {
     template: '#tmpl-menu-bar',
     setup() {
-        // Dispara el diálogo nativo de selección de archivos
+        // Abre el selector web estándar, sin dependencias de plugins.
         const triggerOpenDialog = () => {
             const input = document.querySelector('input[type="file"]');
-            
+
             if (input) {
                 input.click();
             }
         };
 
-        // Procesa la selección de archivo y extrae las líneas
-        const handleFileChange = (e) => {
-            const file = e.target.files[0];
+        // Registra y muestra un error de carga sin dejar el estado cargando.
+        const handleLoadError = async (context, error, fileName = '') => {
+            const message = error?.message || String(error);
+            const diagnosticPath = await logService.reportError(context, message);
+            const prefix = fileName ? `${fileName}: ` : '';
+            const suffix = diagnosticPath ? ` Log: ${diagnosticPath}` : '';
+            logModel.setLoadError(`${prefix}${message}.${suffix}`);
+        };
+
+        // Indexa todos los archivos con la misma estrategia fragmentada.
+        const handleFileChange = async (event) => {
+            const file = event.target.files[0];
 
             if (file) {
                 logModel.isLoading = true;
-                logModel.statusMessage = `Cargando ${file.name}...`;
+                logModel.statusMessage = `Preparando ${file.name}...`;
+                logService.clearIndexedFile();
 
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    const text = event.target.result;
-                    const lines = logService.parseTextContentLocally(text);
-                    logModel.setFileLoaded(file.name, file.name, lines.length, lines);
-                };
-                reader.readAsText(file);
-            }
-        };
+                const indexed = await logService.indexFile(file, (processed, total) => {
+                    const percent = total > 0 ? Math.floor((processed / total) * 100) : 100;
+                    logModel.statusMessage = `Indexando ${file.name}... ${percent}%`;
+                });
 
-        // Restablece el visor a estado inicial sin archivo
-        const clearFile = () => {
-            logModel.clearFile();
-        };
-
-        // Copia el registro de log completo al portapapeles
-        const copySelectedRow = () => {
-            const rowId = logModel.selectedRowId;
-
-            if (rowId !== null && logModel.rawLines[rowId]) {
-                navigator.clipboard.writeText(logModel.rawLines[rowId]);
-            }
-        };
-
-        // Copia únicamente la dirección IP al portapapeles
-        const copySelectedIp = () => {
-            const rowId = logModel.selectedRowId;
-
-            if (rowId !== null && logModel.rawLines[rowId]) {
-                const line = logModel.rawLines[rowId];
-                const parts = line.split(' ');
-
-                if (parts[0]) {
-                    navigator.clipboard.writeText(parts[0]);
+                if (indexed.success) {
+                    logModel.setFileLoaded(file.name, file.name, indexed.total_lines);
+                } else {
+                    await handleLoadError('index_file', indexed.error, file.name);
                 }
             }
         };
 
-        // Ventana modal de información general
-        const showAbout = () => {
-            alert('HTTP Logs Viewer v0.1.0\nConstruido con Tauri v2 + Vue 3 (ESM) + Tailwind CSS');
+        const clearFile = () => {
+            logService.clearIndexedFile();
+            logModel.clearFile();
         };
 
-        // Alterna la visibilidad de una columna directamente desde el submenú
+        // Copia el registro original desde memoria o el modo fragmentado.
+        const copySelectedRow = async () => {
+            const rowId = logModel.selectedRowId;
+
+            if (rowId !== null) {
+                const line = await logService.getLogLine(rowId);
+
+                if (line) {
+                    await navigator.clipboard.writeText(line);
+                }
+            }
+        };
+
+        // Copia la IP del registro seleccionado.
+        const copySelectedIp = async () => {
+            const rowId = logModel.selectedRowId;
+
+            if (rowId !== null) {
+                const line = await logService.getLogLine(rowId);
+                const parts = line.split(' ');
+
+                if (parts[0]) {
+                    await navigator.clipboard.writeText(parts[0]);
+                }
+            }
+        };
+
+        // Muestra versión y ubicación exacta del log de diagnóstico.
+        const showAbout = async () => {
+            const diagnosticPath = await logService.getDiagnosticLogPath();
+
+            alert(
+                `HTTP Logs Viewer v0.1.0\n` +
+                `Construido con Tauri v2 + Vue 3 (ESM) + Tailwind CSS\n\n` +
+                `Log de diagnóstico:\n${diagnosticPath}`
+            );
+        };
+
         const toggleColumn = (key) => {
             logModel.toggleColumnVisibility(key);
         };

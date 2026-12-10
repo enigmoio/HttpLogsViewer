@@ -15,6 +15,7 @@ export const LogTableComponent = {
         const scrollTop = ref(0);
         const viewportHeight = ref(600);
         const visibleRows = ref([]);
+        const filteredCountValue = ref(0);
 
         // Visibilidad reactiva de números de línea y columnas
         const showLineNumbers = computed(() => {
@@ -27,57 +28,9 @@ export const LogTableComponent = {
 
         let isTicking = false;
 
-        // Calcula índices de líneas que superan todos los filtros activos
-        const filteredIndices = computed(() => {
-            let indices = [];
-            const lines = logModel.rawLines;
-            const filters = logModel.filters;
-
-            const hasStatusFilter = filters.status && filters.status !== 'ALL';
-            const hasIpFilter = filters.ip && filters.ip.length > 0;
-            const hasRequestFilter = filters.request && filters.request.length > 0;
-            const hasUaFilter = filters.userAgent && filters.userAgent.length > 0;
-            const hasRefererFilter = filters.referer && filters.referer.length > 0;
-
-            for (let i = 0; i < lines.length; i += 1) {
-                let matches = true;
-                const line = lines[i];
-
-                if (hasStatusFilter) {
-                    if (filters.status === '2xx' && !line.includes(' 2')) matches = false;
-                    else if (filters.status === '3xx' && !line.includes(' 3')) matches = false;
-                    else if (filters.status === '4xx' && !line.includes(' 4')) matches = false;
-                    else if (filters.status === '5xx' && !line.includes(' 5')) matches = false;
-                    else if (filters.status.length === 3 && !line.includes(` ${filters.status} `)) matches = false;
-                }
-
-                if (matches && hasIpFilter && !line.toLowerCase().includes(filters.ip.toLowerCase())) {
-                    matches = false;
-                }
-
-                if (matches && hasRequestFilter && !line.toLowerCase().includes(filters.request.toLowerCase())) {
-                    matches = false;
-                }
-
-                if (matches && hasUaFilter && !line.toLowerCase().includes(filters.userAgent.toLowerCase())) {
-                    matches = false;
-                }
-
-                if (matches && hasRefererFilter && !line.toLowerCase().includes(filters.referer.toLowerCase())) {
-                    matches = false;
-                }
-
-                if (matches) {
-                    indices.push(i);
-                }
-            }
-
-            return indices;
-        });
-
         // Conteo total de elementos filtrados
         const filteredCount = computed(() => {
-            return filteredIndices.value.length;
+            return filteredCountValue.value;
         });
 
         // Altura total del espaciador virtual para mantener la barra de scroll
@@ -116,15 +69,14 @@ export const LogTableComponent = {
             let rowsResult = [];
 
             if (count > 0) {
-                const indices = filteredIndices.value.slice(range.start, range.end);
-                const lines = indices.map((idx) => logModel.rawLines[idx]);
-                const chunk = await logService.getLogLines(0, lines.length, lines);
-                
-                // Asocia el índice original exacto de cada línea
-                rowsResult = chunk.rows.map((row, i) => ({
-                    ...row,
-                    id: indices[i],
-                }));
+                const chunk = await logService.getLogLines(range.start, count);
+
+                if (chunk.error) {
+                    await logService.reportError('get_log_lines', chunk.error);
+                    logModel.setLoadError(chunk.error);
+                } else {
+                    rowsResult = chunk.rows;
+                }
             }
 
             visibleRows.value = rowsResult;
@@ -199,17 +151,64 @@ export const LogTableComponent = {
             return badgeClass;
         };
 
-        // Actualiza filas cuando cambian las líneas base o el rango visible
-        watch([() => logModel.rawLines, visibleRange], () => {
+        // Recorre el archivo por fragmentos para conservar filtros compatibles.
+        const updateFilters = async () => {
+            if (logModel.filePath) {
+                logModel.isLoading = true;
+                logModel.statusMessage = 'Aplicando filtros...';
+                const result = await logService.applyFilters(
+                    logModel.filters,
+                    (processed, total) => {
+                        const percent = Math.floor((processed / total) * 100);
+                        logModel.statusMessage = `Filtrando... ${percent}%`;
+                    }
+                );
+
+                if (result.error) {
+                    const diagnosticPath = await logService.reportError(
+                        'apply_filters',
+                        result.error
+                    );
+                    logModel.setLoadError(
+                        `${result.error}${diagnosticPath ? ` Log: ${diagnosticPath}` : ''}`
+                    );
+                } else if (!result.cancelled) {
+                    filteredCountValue.value = result.total_lines;
+                    logModel.isLoading = false;
+                    logModel.statusMessage = `Cargado: ${logModel.fileName} (${logModel.totalLines.toLocaleString()} registros)`;
+                    updateVisibleRows();
+                }
+            } else {
+                filteredCountValue.value = 0;
+                visibleRows.value = [];
+            }
+        };
+
+        // Actualiza filas cuando cambia el rango visible.
+        watch(visibleRange, () => {
             updateVisibleRows();
         });
+
+        // El cambio de archivo y los filtros activan el recorrido fragmentado.
+        watch(
+            [() => logModel.filePath, () => logModel.filters],
+            () => {
+                filteredCountValue.value = logModel.totalLines;
+                if (viewportRef.value) {
+                    viewportRef.value.scrollTop = 0;
+                }
+                updateFilters();
+            },
+            { deep: true }
+        );
 
         // Inicialización en montaje del componente
         onMounted(() => {
             if (viewportRef.value) {
                 viewportHeight.value = viewportRef.value.clientHeight || 600;
             }
-            updateVisibleRows();
+            filteredCountValue.value = logModel.totalLines;
+            updateFilters();
         });
 
         return {
