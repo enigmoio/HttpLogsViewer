@@ -7,16 +7,18 @@ Visor de escritorio para inspeccionar registros HTTP en formato Common Log Forma
 ## Estado Actual
 
 - MVP funcional en desarrollo activo, versión `0.1.0`.
-- La apertura actual del selector usa `FileReader`, conserva las líneas no vacías en memoria y envía únicamente el rango visible a Rust para parsearlo.
-- Existe además un flujo nativo de indexación por offsets con `BufReader` y `Seek`, preparado para lectura directa desde disco.
+- Todos los archivos se indexan y leen por fragmentos para evitar reservar su contenido completo en memoria.
+- Una caché acotada y prefetch de líneas mantiene fluido el scroll virtual.
 - Las filas visibles se virtualizan mediante una altura fija de `24px` y un buffer superior/inferior.
 - Las columnas se pueden mostrar u ocultar desde `Ver > Columnas`.
 - La geolocalización es opcional: si la base MaxMind no está disponible, la columna muestra `-`.
+- Los errores de apertura y lectura se guardan en un log de diagnóstico accesible desde `Ayuda > Ruta del log de diagnóstico...`.
 
 ## Características
 
 - Tabla de escritorio compacta con cabecera fija y selección de filas.
 - Filtros por estado HTTP, IP, request, User-Agent y Referer.
+- Rango `5xx` o código exacto `500`, con filtros combinados por campo.
 - Visualización por rangos 2xx, 3xx, 4xx y 5xx.
 - Copia de registro completo o IP desde el menú `Editar`.
 - Soporte para CLF, Combined Log Format, IPv4 e IPv6.

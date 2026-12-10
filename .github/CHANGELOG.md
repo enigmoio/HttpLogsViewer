@@ -35,12 +35,16 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 - Documentación completa para agentes y desarrolladores en `AGENTS.md`, `.github/ARCHITECTURE.md`, `.github/FUNCTIONALITY.md` y `.github/plans/`.
 
 ### Cambiado
-- El flujo actual del selector usa `FileReader`, almacena líneas no vacías en el modelo frontend y parsea en Rust únicamente el rango visible.
-- `open_and_index_file` y `get_log_lines` permanecen disponibles como flujo de indexación por offsets, pero todavía no están conectados al selector principal.
+- Todos los archivos usan una única estrategia de indexación por fragmentos, sin duplicar rutas de carga.
+- La tabla solicita únicamente el rango visible mediante caché y prefetch; los filtros conservan índices coincidentes sin cargar todo el texto.
 - Los ejemplos compartidos se mantienen en `data/samples/`; `data/logs/` queda reservado para archivos reales locales.
 - Documentación de limpieza local con `cargo clean`, limpieza global con `cargo-cache` y borrado manual de emergencia en Windows.
+- Plan de versión 1.0.0 con prioridades para scroll, filtros, formato de columnas, pestañas y formatos adicionales.
 
 ### Corregido
+- Evitado el bloqueo o consumo de memoria al abrir logs grandes, causado por `FileReader` más `split` sobre el contenido completo.
+- Los filtros validan IP, Request, Referer y User-Agent por campo; los rangos y códigos exactos no se mezclan.
+- El log de diagnóstico usa `app_log_dir()` de Tauri en vez del directorio temporal.
 - GeoIP usa `std::net::IpAddr`, por lo que IPv4 e IPv6 inválidas no provocan desbordamientos ni fallos de slicing.
 - El selector no aplica filtro de extensión, permitiendo abrir archivos como `access_log`.
 
@@ -50,3 +54,5 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 - Eliminada la opción sintética "Cargar log de ejemplo" (`loadSample`) y la referencia a `demo_access.log` para operar exclusivamente con archivos reales.
 - Eliminado archivo obsoleto `src-frontend/templates.html` y su fallback en `src-frontend/app.js` tras la migración a templates modulares en `components/`.
 - Eliminado archivo vacío `package-lock.json` y el directorio desusado `src-tauri/src/bin/`.
+- Eliminadas las dependencias directas no utilizadas `serde_json` y `tauri-plugin-opener`, su permiso y el lockfile duplicado interno.
+- Retirados de Git los esquemas generados por Tauri; se regeneran localmente y quedan ignorados.

@@ -35,6 +35,16 @@
 - Si el usuario ha ajustado espaciados, saltos de línea o indentaciones, **no se tocan y se respetan estrictamente** para cualquier nuevo código que se inserte o modifique.
 - En caso de ajustes en la sintaxis o estructura de código hechos por el usuario, **no se tocan y se replican tal cual**, salvo que afecten negativamente al funcionamiento, rendimiento o seguridad.
 
+**Autorización antes de ejecutar cambios:**
+- Las consultas de análisis, diagnóstico, diseño, investigación o revisión deben terminar con opciones y una recomendación, sin modificar código ni ficheros hasta recibir autorización explícita.
+- La autorización para una propuesta concreta solo habilita su ejecución; no implica aprobar cambios adicionales, refactorizaciones ni mejoras no solicitadas.
+- No crear commits, hacer push ni publicar cambios en Git hasta recibir una instrucción explícita posterior de publicación.
+
+**Actualización controlada de documentación:**
+- No actualizar `.md`, changelog ni planes continuamente con cada edición de código.
+- La documentación se actualizará cuando el usuario indique expresamente que documente o al final de una entrega ya revisada y aprobada.
+- Si el usuario solicita una regla operativa permanente, puede incorporarse directamente en `AGENTS.md` para revisión posterior.
+
 **HTML y CSS limpios (evitar sobrecarga de clases utilitarias):**
 - Evitar acumular largas cadenas de clases utilitarias en línea en el HTML. Extraer bloques visuales y layouts complejos a clases semánticas directas en `src-frontend/style.css` para mantener el DOM del inspector limpio y legible.
 - **Uso pragmático de utilidades puntuales:** No es estrictamente necesario que cada elemento tenga solo una clase única. Se permite y recomienda combinar una clase semántica base (ej. `.table-header-row`, `.table-cell`) con clases utilitarias de Tailwind si aportan modificaciones específicas o compartidas puntuales (por ejemplo, `shadow-xs`, colores condicionales o espaciados ligeros), evitando duplicar reglas CSS triviales.
@@ -69,14 +79,15 @@
 ### ⚠️ Datos, GeoIP y carga actual
 - `data/samples/access_log` y `data/samples/error_log` son ejemplos sintéticos versionados. No existe actualmente una opción de carga de ejemplo visible en la aplicación.
 - `data/logs/` está excluido de Git y se reserva para logs locales reales; puede contener datos sensibles y no debe publicarse.
-- El selector usa `FileReader`; conserva las líneas no vacías en `logModel.rawLines` y envía solo el rango visible a `parse_log_content_batch`.
-- `open_and_index_file` y `get_log_lines` ya implementan lectura por offsets, pero todavía no son el flujo conectado al selector.
+- Todos los archivos se indexan por offsets en el frontend y se leen por fragmentos mediante una única estrategia.
+- Los filtros se procesan por bloques, conservando solo los índices coincidentes.
+- Los errores se registran mediante `app_log_dir()` de Tauri (`com.logviewer.app/logs/app.log` en Windows); no se almacenan en esta carpeta los ficheros HTTP que abre el usuario.
 - La ruta GeoIP se obtiene exclusivamente de `GEOIP_DB_PATH`. No añadir detección automática de nombres o carpetas sin una decisión explícita.
 - No subir `.env`, archivos `*.mmdb` ni `target/`; usar `.env.example` como plantilla pública.
 
 ### ✅ Cambios seguros
 - Ajustar estilos CSS compactos en `src-frontend/style.css`.
-- Añadir opciones predefinidas de filtro en `src-frontend/components/tool-bar.html` y mantener sincronizada la lógica en `log-table.js`.
+- Añadir opciones predefinidas de filtro en `src-frontend/components/tool-bar.html` y mantener sincronizada la lógica en `log-service.js`.
 - Ampliar `LOG_REGEX_PATTERN` o `parse_log_line` en Rust; no introducir un segundo parser JavaScript.
 
 ---

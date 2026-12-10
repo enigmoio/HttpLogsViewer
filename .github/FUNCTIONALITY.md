@@ -25,6 +25,7 @@ Visor de escritorio para abrir, inspeccionar, filtrar y copiar registros HTTP de
 - Los campos opcionales no disponibles quedan con `-`.
 - Una línea que no coincide con la expresión regular se conserva como fila, con `request` igual a la línea original y los demás campos en valor neutro.
 - El selector no restringe extensiones, por lo que también admite archivos sin extensión.
+- Todos los archivos se indexan y leen por fragmentos mediante la misma estrategia; la caché limitada y el prefetch priorizan la fluidez.
 
 ## Barra de Menús
 
@@ -61,6 +62,9 @@ La marca de selección aparece a la izquierda de cada opción. Por defecto se mu
 ### Ayuda
 
 `Acerca de...` muestra la versión y las tecnologías principales mediante un cuadro informativo del navegador.
+`Ruta del log de diagnóstico...` muestra la ruta multiplataforma donde se registran
+errores de apertura, filtros y lectura. Tauri la resuelve mediante `app_log_dir()`;
+en Windows corresponde a `AppData\Local\com.logviewer.app\logs\app.log`.
 
 ## Filtros
 
@@ -68,11 +72,12 @@ Los criterios se editan en la barra y se aplican al pulsar `Aplicar Filtro` o `E
 
 - **Status:** todos, rangos `2xx` a `5xx` o códigos `200`, `403`, `404` y `500`.
 - **IP:** búsqueda textual sin distinguir mayúsculas/minúsculas.
-- **Request:** búsqueda dentro de la línea completa.
-- **User Agent:** búsqueda textual dentro de la línea completa.
-- **Referer:** búsqueda textual dentro de la línea completa.
+- **Request:** búsqueda textual solo dentro del request HTTP.
+- **User Agent:** búsqueda textual solo dentro del User-Agent.
+- **Referer:** búsqueda textual solo dentro del Referer.
 
-En la implementación actual, los filtros IP, Request, User-Agent y Referer no extraen previamente cada campo: buscan la subcadena correspondiente sobre la línea cruda. `Limpiar` restablece todos los controles.
+Los rangos `2xx`–`5xx` comparan el prefijo del código y los códigos como `500` son
+exactos. `Limpiar` restablece todos los controles.
 
 ## Tabla
 
@@ -96,8 +101,8 @@ En cualquier otro caso se muestra `-`. No existe todavía una advertencia visual
 
 ## Limitaciones Actuales
 
-- La ruta actual del selector mantiene todas las líneas no vacías del fichero en memoria frontend.
-- La indexación por offsets y la lectura directa con `Seek` están implementadas, pero no son el flujo usado por el selector.
+- La indexación conserva offsets compactos por línea, por lo que consume memoria proporcional al número de registros, pero no al tamaño completo de su contenido.
+- Con millones de registros, la altura virtual actual puede alcanzar el límite del DOM de Chromium y no permitir llegar al último registro; está planificada como corrección P0 para 1.0.0.
 - No hay persistencia de filtros, columnas ni último archivo.
 - No hay reportes ni agregaciones de estadísticas.
 - No hay implementación de atajos globales; aunque el menú muestra `Ctrl+O`, la asociación real no está implementada.

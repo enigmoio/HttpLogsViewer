@@ -3,7 +3,7 @@
 **Versión objetivo:** 0.1.0  
 **Fecha de planificación:** 2026-10-15  
 **Última revisión:** 2026-12-03  
-**Estado:** MVP funcional sin publicar; quedan mejoras de carga por offsets y endurecimiento  
+**Estado:** MVP funcional sin publicar; carga fragmentada unificada pendiente de pruebas de rendimiento
 
 ---
 
@@ -82,5 +82,6 @@
 - [ ] Añadir pruebas automatizadas de parser, GeoIP opcional e indexación.
 
 ### 🔹 MEJORAS POSTERIORES OPCIONALES (fuera del alcance obligatorio 0.1.0)
-- [ ] Conectar el selector al flujo `open_and_index_file` + `get_log_lines` para evitar cargar el archivo completo en memoria frontend.
+- [x] Unificar la carga en un modo fragmentado para evitar que cualquier archivo se cargue completo en memoria frontend.
+- [x] Registrar errores de apertura y lectura en un log de diagnóstico visible desde Ayuda.
 - [ ] Implementar o retirar la indicación `Ctrl+O` del menú, según se decida si habrá atajo global.

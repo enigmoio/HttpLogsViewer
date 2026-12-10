@@ -94,13 +94,15 @@ Contiene `LOG_REGEX_PATTERN` y `parse_log_line`. Admite CLF y Combined Log Forma
 
 ### `commands.rs`
 
-Expone tres comandos:
+Expone tres comandos de carga y parseo:
 
-1. `open_and_index_file`: recorre un archivo con `BufReader`, guarda offsets de byte y actualiza `AppState`.
-2. `get_log_lines`: usa `Seek` para leer un rango desde disco y parsearlo.
-3. `parse_log_content_batch`: parsea un lote de líneas proporcionadas por el frontend.
+1. `open_and_index_file`: dispone de indexación nativa por offsets para usos futuros o llamadas externas.
+2. `get_log_lines`: usa `Seek` para leer un rango del archivo indexado nativamente.
+3. `parse_log_content_batch`: parsea el lote visible proporcionado por el frontend.
 
-Actualmente el selector visible usa `FileReader` en el frontend y `parse_log_content_batch` para cada rango. El flujo de offsets existe, pero todavía no se conecta al selector principal.
+`diagnostics.rs` usa `app_log_dir()` de Tauri, registra fallos en `app.log` y expone
+su ruta multiplataforma al frontend. Los ficheros abiertos por el usuario no se copian
+a ese directorio.
 
 ## Frontend MVVM
 
@@ -116,7 +118,7 @@ Mantiene mediante `reactive`:
 
 ### `log-service.js`
 
-Centraliza la comunicación con `window.__TAURI__.core.invoke`. También separa el texto cargado en líneas no vacías; no contiene una segunda implementación del regex de logs.
+Centraliza la comunicación con `window.__TAURI__.core.invoke`, la carga fragmentada común a cualquier tamaño y el reporte de errores. No contiene una segunda implementación del parser de logs.
 
 ### Componentes
 
@@ -128,20 +130,20 @@ Los templates viven en archivos HTML y se cargan desde `app.js` durante el arran
 
 ## Flujo Actual de Carga
 
-1. El usuario selecciona un archivo sin restricción de extensión.
-2. `FileReader` carga el texto completo en el frontend.
-3. `logService.parseTextContentLocally` elimina líneas vacías.
-4. `log-model.rawLines` conserva todas las líneas.
-5. La tabla calcula los índices que superan los filtros.
-6. Solo las líneas del rango virtual visible se envían a `parse_log_content_batch`.
-7. Rust parsea el lote y `visibleRows` recibe las filas renderizables.
+1. El usuario selecciona un archivo mediante el selector web.
+2. Todos los archivos se recorren por bloques y conservan offsets y longitudes compactos.
+3. La tabla solicita únicamente el rango virtual visible y Rust lo parsea.
+4. Una caché limitada precarga líneas cercanas para suavizar el scroll.
+5. Al aplicar filtros, el frontend recorre el archivo por bloques y conserva solo índices coincidentes.
 
-La virtualización limita el DOM, pero no evita que el frontend conserve el archivo completo. El flujo de offsets reduciría además esa carga de memoria cuando se conecte al selector.
+La estrategia única evita duplicar lógica y no copia el contenido completo a un `rawLines` del modelo.
 
 ## Virtualización
 
 - Altura fija: `24px`.
 - Buffer: 10 filas antes y después del viewport.
 - Altura fantasma: `filasFiltradas * 24px`.
+- Limitación conocida: millones de filas pueden superar la altura máxima práctica del
+  DOM de Chromium; su corrección es P0 para 1.0.0.
 - Desplazamiento del bloque visible mediante `translateY`.
 - Actualización del scroll coordinada con `requestAnimationFrame`.
