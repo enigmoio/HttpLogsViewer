@@ -6,7 +6,7 @@ Visor de escritorio para inspeccionar registros HTTP en formato Common Log Forma
 
 ## Estado Actual
 
-- MVP funcional en desarrollo activo, versión `0.1.0`.
+- Primera versión funcional en desarrollo activo, versión objetivo `1.0.0`.
 - Todos los archivos se indexan y leen por fragmentos para evitar reservar su contenido completo en memoria.
 - Una caché acotada y prefetch de líneas mantiene fluido el scroll virtual.
 - Las filas visibles se virtualizan mediante una altura fija de `24px` y un buffer superior/inferior.

@@ -85,7 +85,7 @@ export const MenuBarComponent = {
             const diagnosticPath = await logService.getDiagnosticLogPath();
 
             alert(
-                `HTTP Logs Viewer v0.1.0\n` +
+                `HTTP Logs Viewer v1.0.0\n` +
                 `Construido con Tauri v2 + Vue 3 (ESM) + Tailwind CSS\n\n` +
                 `Log de diagnóstico:\n${diagnosticPath}`
             );

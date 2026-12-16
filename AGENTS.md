@@ -1,8 +1,8 @@
 # HTTP Logs Viewer
 
-**Versión objetivo:** 0.1.0  
-**Última modificación:** 2026-12-03  
-**Estado:** En desarrollo activo / MVP funcional sin publicar  
+**Versión objetivo:** 1.0.0
+**Última modificación:** 2026-12-16
+**Estado:** En desarrollo activo / Primera versión funcional en progreso
 **Plataforma/Core:** Tauri v2 (Rust) + Vue 3 ESM + Tailwind CSS autónomo
 
 > Visor de logs HTTP de escritorio con tabla densa y virtualización para inspeccionar Apache/Nginx CLF y Combined Log Format, sin Node.js ni NPM en el frontend.

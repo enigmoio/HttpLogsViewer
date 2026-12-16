@@ -7,7 +7,7 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
-## [Sin publicar] - Objetivo 0.1.0
+## [Sin publicar] - Objetivo 1.0.0
 ### Añadido
 - Refactorización del backend en Rust: separación en `models.rs`, `state.rs`, `geoip.rs`, `parser.rs` y `commands.rs`, dejando `lib.rs` como punto de configuración y arranque.
 - Configuración GeoIP mediante `GEOIP_DB_PATH` en `.env` y dependencia `dotenvy`.
@@ -33,6 +33,7 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 - Exclusión de `data/logs/` para mantener fuera de Git logs locales potencialmente sensibles.
 - Visibilidad condicional de opciones y logs de prueba restringida a Modo Debug (`?debug=1`, `debug=true` o localhost).
 - Documentación completa para agentes y desarrolladores en `AGENTS.md`, `.github/ARCHITECTURE.md`, `.github/FUNCTIONALITY.md` y `.github/plans/`.
+- Consolidación del antiguo plan MVP 0.1.0 en el plan único de producto 1.0.0.
 
 ### Cambiado
 - Todos los archivos usan una única estrategia de indexación por fragmentos, sin duplicar rutas de carga.
@@ -40,6 +41,7 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 - Los ejemplos compartidos se mantienen en `data/samples/`; `data/logs/` queda reservado para archivos reales locales.
 - Documentación de limpieza local con `cargo clean`, limpieza global con `cargo-cache` y borrado manual de emergencia en Windows.
 - Plan de versión 1.0.0 con prioridades para scroll, filtros, formato de columnas, pestañas y formatos adicionales.
+- Sincronización de la versión de desarrollo a `1.0.0` en Cargo, Tauri, metadatos del proyecto e interfaz.
 
 ### Corregido
 - Evitado el bloqueo o consumo de memoria al abrir logs grandes, causado por `FileReader` más `split` sobre el contenido completo.
