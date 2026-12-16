@@ -88,6 +88,8 @@ exactos. `Limpiar` restablece todos los controles.
 - Distintivo visual para códigos 2xx, 3xx, 4xx y 5xx.
 - Columnas controlables desde el menú `Ver`.
 - Barra inferior con mensaje y conteo filtrado respecto al total.
+- Controles `Inicio` y `Final` para navegar exactamente a ambos extremos.
+- Scrollbar vertical nativo con posición lógica desacoplada para archivos de millones de líneas.
 
 ## Geolocalización
 
@@ -102,7 +104,6 @@ En cualquier otro caso se muestra `-`. No existe todavía una advertencia visual
 ## Limitaciones Actuales
 
 - La indexación conserva offsets compactos por línea, por lo que consume memoria proporcional al número de registros, pero no al tamaño completo de su contenido.
-- Con millones de registros, la altura virtual actual puede alcanzar el límite del DOM de Chromium y no permitir llegar al último registro; está planificada como corrección P0 para 1.0.0.
 - No hay persistencia de filtros, columnas ni último archivo.
 - No hay reportes ni agregaciones de estadísticas.
 - No hay implementación de atajos globales; la apertura de archivos se realiza desde el menú.

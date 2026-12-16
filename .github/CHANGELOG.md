@@ -42,6 +42,8 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 - Documentación de limpieza local con `cargo clean`, limpieza global con `cargo-cache` y borrado manual de emergencia en Windows.
 - Plan de versión 1.0.0 con prioridades para scroll, filtros, formato de columnas, pestañas y formatos adicionales.
 - Sincronización de la versión de desarrollo a `1.0.0` en Cargo, Tauri, metadatos del proyecto e interfaz.
+- La tabla conserva el scrollbar vertical nativo y una posición lógica para acceder a todos los registros sin depender de una altura CSS masiva.
+- La barra inferior añade controles exactos de navegación a `Inicio` y `Final`.
 
 ### Corregido
 - Evitado el bloqueo o consumo de memoria al abrir logs grandes, causado por `FileReader` más `split` sobre el contenido completo.
@@ -49,6 +51,7 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 - El log de diagnóstico usa `app_log_dir()` de Tauri en vez del directorio temporal.
 - GeoIP usa `std::net::IpAddr`, por lo que IPv4 e IPv6 inválidas no provocan desbordamientos ni fallos de slicing.
 - El selector no aplica filtro de extensión, permitiendo abrir archivos como `access_log`.
+- El último registro vuelve a ser accesible en archivos con millones de líneas; validado recorriendo inicio, centro y final de 1.850.000 registros.
 
 ### Eliminado
 - Retirada la indicación `Ctrl+O` del menú, que anunciaba un atajo todavía no implementado.

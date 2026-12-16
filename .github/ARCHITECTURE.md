@@ -142,8 +142,9 @@ La estrategia única evita duplicar lógica y no copia el contenido completo a u
 
 - Altura fija: `24px`.
 - Buffer: 10 filas antes y después del viewport.
-- Altura fantasma: `filasFiltradas * 24px`.
-- Limitación conocida: millones de filas pueden superar la altura máxima práctica del
-  DOM de Chromium; su corrección es P0 para 1.0.0.
+- El espaciador conserva la altura real hasta un límite seguro del DOM.
+- Para archivos mayores, el scrollbar nativo traduce proporcionalmente su posición a un índice lógico.
 - Desplazamiento del bloque visible mediante `translateY`.
-- Actualización del scroll coordinada con `requestAnimationFrame`.
+- Rueda, arrastre y teclado usan el scroll nativo; `Inicio`/`Final` permiten saltos exactos.
+- `ResizeObserver` adapta la ventana al tamaño actual del viewport.
+- Las respuestas antiguas de lectura se descartan cuando llega una ventana más reciente.

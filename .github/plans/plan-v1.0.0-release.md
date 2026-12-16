@@ -39,14 +39,14 @@ hito de producto independiente.
 
 ### Pendiente del MVP Consolidado
 
-- [ ] Resolver la limitación del scroll virtual en archivos con millones de líneas.
+- [x] Resolver la limitación del scroll virtual en archivos con millones de líneas.
 - [ ] Añadir pruebas automatizadas de parser, filtros, GeoIP opcional e indexación.
 - [x] Retirar el atajo anunciado `Ctrl+O` mientras no exista implementación.
 
 ## 3. Criterios de Entrega 1.0.0
 
-- [ ] El usuario puede llegar al primer y último registro de cualquier archivo admitido.
-- [ ] La virtualización funciona con millones de líneas y no depende de la altura máxima del DOM.
+- [x] El usuario puede llegar al primer y último registro de cualquier archivo admitido.
+- [x] La virtualización funciona con millones de líneas y no depende de la altura máxima del DOM.
 - [ ] Los filtros devuelven resultados coherentes por campo y por código HTTP.
 - [ ] Los errores de apertura, indexación, filtrado y lectura son visibles y persistidos.
 - [ ] El usuario puede trabajar con varios archivos mediante pestañas sin mezclar su estado.
@@ -66,12 +66,12 @@ hito de producto independiente.
 superior al límite práctico del DOM de Chromium. El scroll termina antes del último
 registro.
 
-**Solución a diseñar:**
+**Solución implementada:**
 
-- [ ] Sustituir la altura absoluta `filas * 24px` por un mapa de scroll segmentado o una
-  posición virtual desacoplada.
-- [ ] Mantener una mini barra o un control que permita llegar de forma exacta al final.
-- [ ] Calcular rangos mediante offset lógico y no solo mediante `scrollTop / rowHeight`.
+- [x] Sustituir la altura absoluta `filas * 24px` por un índice lógico desacoplado del DOM.
+- [x] Mantener controles exactos para llegar al inicio y al final.
+- [x] Calcular rangos mediante offset lógico y no solo mediante `scrollTop / rowHeight`.
+- [x] Conservar rueda, arrastre y teclado mediante el scrollbar nativo.
 
 #### 2. Consolidar filtros y parser
 
@@ -165,7 +165,7 @@ semántica compartida debe provenir de un módulo reutilizable o del backend Rus
 
 ## 5. Pruebas Mínimas
 
-- [ ] Abrir y recorrer el inicio, centro y final de un archivo de más de 1,8 millones de
+- [x] Abrir y recorrer el inicio, centro y final de un archivo de más de 1,8 millones de
   líneas.
 - [ ] Comprobar filtros exactos y por rango con resultados conocidos.
 - [ ] Validar cancelación o sustitución de filtros al aplicar criterios consecutivos.

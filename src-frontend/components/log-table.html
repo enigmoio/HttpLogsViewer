@@ -1,8 +1,7 @@
 <div class="table-container">
-    <!-- Viewport con scroll nativo unificado (horizontal y vertical) -->
-    <div ref="viewportRef" @scroll="onScroll" class="flex-1 overflow-auto relative">
-        <!-- Encabezado Sticky superior (se mueve horizontalmente con el scroll, anclado arriba en vertical) -->
-        <div class="table-header-row shadow-xs">
+    <div ref="viewportRef" @scroll="onScroll" class="table-viewport">
+        <!-- Encabezado sticky horizontal -->
+        <div ref="headerRef" class="table-header-row shadow-xs">
             <div v-if="columns.lineNum" class="table-header-cell col-num">#</div>
             <div v-if="columns.ip" class="table-header-cell col-ip">IP Address</div>
             <div v-if="columns.datetime" class="table-header-cell col-date">Date / Time</div>
@@ -14,10 +13,12 @@
             <div v-if="columns.userAgent" class="table-header-cell col-ua">User Agent</div>
         </div>
 
-        <!-- Contenedor del scroll virtual con altura total fantasma -->
-        <div :style="{ height: totalSpacerHeight + 'px' }" class="relative min-w-max">
-            <!-- Contenedor trasladado en Y con filas visibles -->
-            <div :style="{ transform: 'translateY(' + scrollOffsetY + 'px)' }" class="absolute top-0 left-0 right-0 flex flex-col pointer-events-auto">
+        <!-- Contenedor virtual con altura real o limitada en archivos extremos -->
+        <div :style="{ height: totalSpacerHeight + 'px' }" class="relative min-w-max overflow-hidden">
+            <div
+                :style="{ transform: 'translateY(' + scrollOffsetY + 'px)' }"
+                class="absolute top-0 left-0 right-0 flex flex-col pointer-events-auto"
+            >
                 <!-- Mensaje cuando está vacío -->
                 <div v-if="filteredCount === 0" class="p-8 text-center text-neutral-400 italic font-sans min-w-[800px]">
                     {{ totalLines === 0 ? 'Abra un archivo de log para comenzar' : 'No hay registros que coincidan con los filtros aplicados' }}
@@ -69,6 +70,14 @@
     <!-- Barra de Estado Inferior -->
     <div class="status-bar">
         <div>{{ statusMessage }}</div>
-        <div>{{ filteredCount.toLocaleString() }} de {{ totalLines.toLocaleString() }} registros</div>
+        <div class="status-navigation">
+            <button @click="scrollToStart" :disabled="filteredCount === 0" class="status-navigation-button">
+                Inicio
+            </button>
+            <button @click="scrollToEnd" :disabled="filteredCount === 0" class="status-navigation-button">
+                Final
+            </button>
+            <div>{{ filteredCount.toLocaleString() }} de {{ totalLines.toLocaleString() }} registros</div>
+        </div>
     </div>
 </div>

@@ -2,7 +2,7 @@
  * Componente Vue: Tabla con Scroll Virtual (60 FPS).
  * Renderiza solo las filas visibles y aplica colores según status HTTP.
  */
-import { ref, computed, watch, onMounted } from '../libs/vue.esm-browser.js';
+import { ref, computed, watch, onMounted, onBeforeUnmount } from '../libs/vue.esm-browser.js';
 import { logModel } from '../core/log-model.js';
 import { logService } from '../core/log-service.js';
 
@@ -11,11 +11,18 @@ export const LogTableComponent = {
     setup() {
         const rowHeight = 24; // Altura fija en píxeles por fila
         const bufferCount = 10; // Margen de filas fuera de pantalla
+        const maxVirtualHeight = 10000000;
         const viewportRef = ref(null);
-        const scrollTop = ref(0);
+        const headerRef = ref(null);
+        const logicalScrollTop = ref(0);
+        const nativeScrollTop = ref(0);
         const viewportHeight = ref(600);
+        const headerHeight = ref(24);
         const visibleRows = ref([]);
         const filteredCountValue = ref(0);
+        let visibleRequestVersion = 0;
+        let resizeObserver = null;
+        let isScrollTicking = false;
 
         // Visibilidad reactiva de números de línea y columnas
         const showLineNumbers = computed(() => {
@@ -26,16 +33,39 @@ export const LogTableComponent = {
             return logModel.columns;
         });
 
-        let isTicking = false;
-
         // Conteo total de elementos filtrados
         const filteredCount = computed(() => {
             return filteredCountValue.value;
         });
 
-        // Altura total del espaciador virtual para mantener la barra de scroll
+        // Conserva la altura real cuando es segura y limita solamente los archivos enormes.
         const totalSpacerHeight = computed(() => {
-            return filteredCount.value * rowHeight;
+            return Math.min(
+                filteredCount.value * rowHeight,
+                maxVirtualHeight
+            );
+        });
+
+        const scrollScale = computed(() => {
+            const logicalViewportHeight = Math.max(
+                rowHeight,
+                viewportHeight.value - headerHeight.value
+            );
+            const logicalScrollableHeight = Math.max(
+                0,
+                (filteredCount.value * rowHeight) - logicalViewportHeight
+            );
+            const nativeScrollableHeight = Math.max(
+                0,
+                totalSpacerHeight.value - logicalViewportHeight
+            );
+            let scale = 1;
+
+            if (logicalScrollableHeight > 0) {
+                scale = nativeScrollableHeight / logicalScrollableHeight;
+            }
+
+            return scale;
         });
 
         // Ventana de índices y desplazamiento vertical de renderizado
@@ -44,12 +74,19 @@ export const LogTableComponent = {
             const count = filteredCount.value;
 
             if (count > 0) {
-                const rawStart = Math.floor(scrollTop.value / rowHeight);
-                const countVisible = Math.ceil(viewportHeight.value / rowHeight);
+                const rawStart = Math.floor(logicalScrollTop.value / rowHeight);
+                const visibleHeight = Math.max(rowHeight, viewportHeight.value - headerHeight.value);
+                const countVisible = Math.ceil(visibleHeight / rowHeight);
 
                 const start = Math.max(0, rawStart - bufferCount);
                 const end = Math.min(count, rawStart + countVisible + bufferCount);
-                const offsetY = start * rowHeight;
+                const rowFraction = logicalScrollTop.value % rowHeight;
+                const offsetY = Math.max(
+                    0,
+                    nativeScrollTop.value
+                        - (rowFraction * scrollScale.value)
+                        - ((rawStart - start) * rowHeight)
+                );
 
                 range = { start: start, end: end, offsetY: offsetY };
             }
@@ -66,34 +103,79 @@ export const LogTableComponent = {
         const updateVisibleRows = async () => {
             const range = visibleRange.value;
             const count = range.end - range.start;
+            const requestVersion = visibleRequestVersion + 1;
+            visibleRequestVersion = requestVersion;
             let rowsResult = [];
 
             if (count > 0) {
                 const chunk = await logService.getLogLines(range.start, count);
 
-                if (chunk.error) {
-                    await logService.reportError('get_log_lines', chunk.error);
-                    logModel.setLoadError(chunk.error);
-                } else {
-                    rowsResult = chunk.rows;
+                if (requestVersion === visibleRequestVersion) {
+                    if (chunk.error) {
+                        await logService.reportError('get_log_lines', chunk.error);
+                        logModel.setLoadError(chunk.error);
+                    } else {
+                        rowsResult = chunk.rows;
+                    }
                 }
             }
 
-            visibleRows.value = rowsResult;
+            if (requestVersion === visibleRequestVersion) {
+                visibleRows.value = rowsResult;
+            }
         };
 
-        // Controlador de scroll con rAF para garantizar 60 FPS fluidos
+        const clampLogicalScrollTop = (value) => {
+            const logicalViewportHeight = Math.max(
+                rowHeight,
+                viewportHeight.value - headerHeight.value
+            );
+            const maximum = Math.max(
+                0,
+                (filteredCount.value * rowHeight) - logicalViewportHeight
+            );
+            logicalScrollTop.value = Math.min(maximum, Math.max(0, value));
+        };
+
+        const updateViewportMetrics = () => {
+            if (viewportRef.value) {
+                viewportHeight.value = viewportRef.value.clientHeight || 600;
+                headerHeight.value = headerRef.value?.clientHeight || 24;
+                clampLogicalScrollTop(logicalScrollTop.value);
+            }
+        };
+
+        const updateScrollMetrics = () => {
+            if (viewportRef.value) {
+                nativeScrollTop.value = viewportRef.value.scrollTop;
+                clampLogicalScrollTop(
+                    nativeScrollTop.value / Math.max(scrollScale.value, 0.000001)
+                );
+            }
+        };
+
+        // Agrupa los eventos nativos del scrollbar en un único cálculo por frame.
         const onScroll = () => {
-            if (!isTicking) {
-                isTicking = true;
+            if (!isScrollTicking) {
+                isScrollTicking = true;
                 window.requestAnimationFrame(() => {
-                    if (viewportRef.value) {
-                        scrollTop.value = viewportRef.value.scrollTop;
-                        viewportHeight.value = viewportRef.value.clientHeight || 600;
-                        updateVisibleRows();
-                    }
-                    isTicking = false;
+                    updateScrollMetrics();
+                    isScrollTicking = false;
                 });
+            }
+        };
+
+        const scrollToStart = () => {
+            if (viewportRef.value) {
+                viewportRef.value.scrollTop = 0;
+                updateScrollMetrics();
+            }
+        };
+
+        const scrollToEnd = () => {
+            if (viewportRef.value) {
+                viewportRef.value.scrollTop = viewportRef.value.scrollHeight;
+                updateScrollMetrics();
             }
         };
 
@@ -179,13 +261,14 @@ export const LogTableComponent = {
                     updateVisibleRows();
                 }
             } else {
+                visibleRequestVersion += 1;
                 filteredCountValue.value = 0;
                 visibleRows.value = [];
             }
         };
 
         // Actualiza filas cuando cambia el rango visible.
-        watch(visibleRange, () => {
+        watch(() => `${visibleRange.value.start}:${visibleRange.value.end}`, () => {
             updateVisibleRows();
         });
 
@@ -194,9 +277,12 @@ export const LogTableComponent = {
             [() => logModel.filePath, () => logModel.filters],
             () => {
                 filteredCountValue.value = logModel.totalLines;
+                logicalScrollTop.value = 0;
+                nativeScrollTop.value = 0;
                 if (viewportRef.value) {
                     viewportRef.value.scrollTop = 0;
                 }
+                updateViewportMetrics();
                 updateFilters();
             },
             { deep: true }
@@ -205,15 +291,26 @@ export const LogTableComponent = {
         // Inicialización en montaje del componente
         onMounted(() => {
             if (viewportRef.value) {
-                viewportHeight.value = viewportRef.value.clientHeight || 600;
+                updateViewportMetrics();
+                resizeObserver = new ResizeObserver(() => {
+                    updateViewportMetrics();
+                });
+                resizeObserver.observe(viewportRef.value);
             }
             filteredCountValue.value = logModel.totalLines;
             updateFilters();
         });
 
+        onBeforeUnmount(() => {
+            if (resizeObserver) {
+                resizeObserver.disconnect();
+            }
+        });
+
         return {
             rowHeight,
             viewportRef,
+            headerRef,
             visibleRows,
             filteredCount,
             totalSpacerHeight,
@@ -224,6 +321,8 @@ export const LogTableComponent = {
             showLineNumbers,
             columns,
             onScroll,
+            scrollToStart,
+            scrollToEnd,
             selectRow,
             getRowClass,
             getStatusBadgeClass,

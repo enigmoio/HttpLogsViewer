@@ -98,7 +98,7 @@ body {
 .status-bar {
     background-color: #e5e5e5;
     border-top: 1px solid #d4d4d4;
-    padding: 0.25rem 0.75rem;
+    padding: 0.375rem 0.75rem 0.25rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -106,6 +106,32 @@ body {
     font-size: 11px;
     flex-shrink: 0;
     font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.status-navigation {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-navigation-button {
+    background-color: #f5f5f5;
+    color: #404040;
+    border: 1px solid #cfcfcf;
+    border-radius: 0.2rem;
+    padding: 0 0.4rem;
+    font-size: 10px;
+    line-height: 1rem;
+}
+
+.status-navigation-button:hover:not(:disabled) {
+    background-color: #ffffff;
+    border-color: #a3a3a3;
+}
+
+.status-navigation-button:disabled {
+    color: #a3a3a3;
+    cursor: default;
 }
 
 /* Barra de menús superior */
@@ -316,6 +342,13 @@ body {
 }
 
 /* Filas y contenedor de la tabla de logs */
+.table-viewport {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow: auto;
+}
+
 .table-container {
     display: flex;
     flex-direction: column;
