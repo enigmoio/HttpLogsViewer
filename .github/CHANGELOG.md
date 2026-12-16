@@ -51,6 +51,7 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 - El selector no aplica filtro de extensión, permitiendo abrir archivos como `access_log`.
 
 ### Eliminado
+- Retirada la indicación `Ctrl+O` del menú, que anunciaba un atajo todavía no implementado.
 - Eliminado archivo `src-frontend/core/store.js` y el sistema manual de suscripciones (`subscribe`/`unsubscribe`/`notify`).
 - Eliminado archivo y módulo obsoleto `src-frontend/core/ipc.js` y el motor de expresiones regulares duplicado en JS, unificando todo el parseo en el backend de Rust.
 - Eliminada la opción sintética "Cargar log de ejemplo" (`loadSample`) y la referencia a `demo_access.log` para operar exclusivamente con archivos reales.

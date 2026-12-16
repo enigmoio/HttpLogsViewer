@@ -105,7 +105,7 @@ En cualquier otro caso se muestra `-`. No existe todavía una advertencia visual
 - Con millones de registros, la altura virtual actual puede alcanzar el límite del DOM de Chromium y no permitir llegar al último registro; está planificada como corrección P0 para 1.0.0.
 - No hay persistencia de filtros, columnas ni último archivo.
 - No hay reportes ni agregaciones de estadísticas.
-- No hay implementación de atajos globales; aunque el menú muestra `Ctrl+O`, la asociación real no está implementada.
+- No hay implementación de atajos globales; la apertura de archivos se realiza desde el menú.
 - Servir solo `src-frontend/` en el navegador permite abrir archivos, pero el parseo requiere el runtime IPC de Tauri.
 
 ## Datos de Prueba

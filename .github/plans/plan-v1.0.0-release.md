@@ -39,9 +39,9 @@ hito de producto independiente.
 
 ### Pendiente del MVP Consolidado
 
-- [ ] Añadir pruebas automatizadas de parser, filtros, GeoIP opcional e indexación.
 - [ ] Resolver la limitación del scroll virtual en archivos con millones de líneas.
-- [ ] Implementar o retirar el atajo anunciado `Ctrl+O`.
+- [ ] Añadir pruebas automatizadas de parser, filtros, GeoIP opcional e indexación.
+- [x] Retirar el atajo anunciado `Ctrl+O` mientras no exista implementación.
 
 ## 3. Criterios de Entrega 1.0.0
 
@@ -137,7 +137,7 @@ registro.
 
 #### 9. Atajos y pulido
 
-- [ ] Implementar `Ctrl+O` para abrir un archivo, o retirar su indicación si se descarta.
+- [x] Retirar la indicación `Ctrl+O` mientras no exista implementación.
 - [ ] Revisar selección, copia de IP/registro, mensajes de progreso y cancelación.
 
 ---
